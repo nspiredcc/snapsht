@@ -86,6 +86,10 @@
   td:first-child{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);font-size:13px}
   .price{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
   @media(max-width:940px){.price{grid-template-columns:1fr}}
+  .price--pair{grid-template-columns:1fr 1fr}
+  @media(max-width:940px){.price--pair{grid-template-columns:1fr}}
+  .stamp{display:inline-block;font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    border:3px solid var(--red);color:var(--red);padding:4px 10px;transform:rotate(-3deg);margin-top:4px}
   .pricetag{font-family:var(--display);font-size:clamp(2.6rem,6vw,3.4rem);line-height:.9;letter-spacing:.01em;text-transform:uppercase}
   .pricetag .per{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-3);letter-spacing:0;text-transform:none;margin-top:6px}
   .panel.ink .pricetag .per,.panel.ink .note{color:#cfc9ba}
@@ -479,7 +483,18 @@
 <section class="wrap" id="price">
   <div class="sec-head"><span class="sec-num">07</span><h2>Free to check. Pay to seal.</h2></div>
   <p class="sub">Checking is free for whoever is holding the packet. The person you need to convince should never have to pay to be convinced.</p>
-  <div class="price">
+  <div class="panel pad" style="max-width:560px">
+    <p class="plantag">Checking</p>
+    <div class="pricetag">$0<span class="per">always, for whoever is holding the packet</span></div>
+    <ul class="plain" style="margin-top:16px">
+      <li>Verify anything anyone sends you</li>
+      <li>Nothing to install and nothing to sign up for</li>
+      <li>The comparison runs in the tab, and the files stay there</li>
+    </ul>
+    <p class="note" style="margin-top:14px"><a href="check.html">Check a packet</a> without an account.</p>
+  </div>
+  <p style="margin:24px 0 0"><span class="stamp">Sealing is not on sale yet - release candidate awaiting review</span></p>
+  <div class="price price--pair" style="margin-top:16px">
     <div class="panel pad">
       <p class="plantag">One person</p>
       <div class="pricetag">$15<span class="per">a month, per account</span></div>
@@ -499,16 +514,6 @@
         <li>No minimum term, and no seat price above it</li>
       </ul>
       <p class="note" style="margin-top:14px">One account, one person. There is no larger plan to be sold up to.</p>
-    </div>
-    <div class="panel pad">
-      <p class="plantag">Checking</p>
-      <div class="pricetag">$0<span class="per">always, for whoever is holding the packet</span></div>
-      <ul class="plain" style="margin-top:16px">
-        <li>Verify anything anyone sends you</li>
-        <li>Nothing to install and nothing to sign up for</li>
-        <li>The comparison runs in the tab, and the files stay there</li>
-      </ul>
-      <p class="note" style="margin-top:14px"><a href="check.html">Check a packet</a> without an account.</p>
     </div>
   </div>
 </section>
