@@ -138,9 +138,9 @@
   .codefield input[type=text]{width:100%;font-family:var(--mono);font-size:15px;letter-spacing:.14em;
     text-transform:uppercase;background:#fff;border:2px solid var(--ink);padding:10px 12px;color:var(--ink)}
   .codefield .hint{display:block;font-size:12.5px;color:var(--ink-3);margin-top:8px;line-height:1.5}
-  #cardNote{display:inline-block;margin-top:8px;font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-  #cardNote.good{background:var(--ink);color:#fff;padding:4px 8px}
-  #cardNote.bad{background:var(--red);color:#fff;padding:4px 8px}
+  .cardnote{display:inline-block;margin-top:8px;font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .cardnote.good{background:var(--ink);color:#fff;padding:4px 8px}
+  .cardnote.bad{background:var(--red);color:#fff;padding:4px 8px}
 
   footer{border-top:var(--edge);background:var(--ink);color:#cfc9ba;padding:24px 0 54px;font-size:12.5px}
   footer p{margin:0}
@@ -787,7 +787,7 @@ const SnapshotEngine = (() => {
 if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngine;
 </script>
 
-<script id="tour">
+<script id="tourScript">
 (() => {
   "use strict";
   const E = SnapshotEngine;
@@ -1510,7 +1510,7 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
         <label for="cardCode" class="plantag" style="margin-bottom:8px">The card's code</label>
         <input type="text" id="cardCode" placeholder="0000-0000-0000" autocomplete="off" spellcheck="false" />
         <span class="hint">Type the twelve characters, or paste the whole card line, from whatever brought it.</span>
-        <span id="cardNote" role="status"></span>
+        <span id="cardNote" class="cardnote" role="status"></span>
       </div>
       <div class="stepfoot">
         <button class="btn ghost" type="button" id="printCard">Print the card</button>
