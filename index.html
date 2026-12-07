@@ -233,7 +233,7 @@
     </a>
     <div class="navlinks">
       <a href="#tour">The tour</a>
-      <a href="#three">Three operations</a>
+      <a href="#three">How it works</a>
       <a href="#what">What you get</a>
       <a href="#price">Price</a>
       <a href="check.html">Verify a packet</a>
@@ -245,19 +245,22 @@
 <header>
   <div class="wrap hero">
     <div>
-      <div class="kicker">Document integrity · verification</div>
-      <h1>I have an eidetic memory.<br><span class="hl">Now you do too.</span></h1>
-      <p class="lede">Not literally. Better. A packet is sealed while the material is in front of you, and later anyone holding it and the files can examine them against each other. Nothing is uploaded, because nothing needs to be.</p>
-      <p class="lede" style="margin-top:-6px">Four packets are planted in this page. Pick the one that looks like your week and walk it: what you check, what you do with what you find, and what each choice costs.</p>
+      <div class="kicker">Document integrity · Independent verification</div>
+      <h1>Have you ever wanted a photographic memory?<br><span class="hl">You're welcome.</span></h1>
+      <p class="lede">Not literally. Better.</p>
+      <p class="lede" style="margin-top:-6px">Remember exactly which document you sent someone? Which version they received? Whether the file sitting in front of you today is the same one you approved six months ago?</p>
+      <p class="lede" style="margin-top:-6px">Most of us can't. And we shouldn't have to.</p>
+      <p class="lede" style="margin-top:-6px">Snapshot gives your files a memory. Seal a reference to the documents you have today, and check them against that reference whenever you need to.</p>
+      <p class="lede" style="margin-top:-6px">And here's the best part: you don't have to trust the other person. They don't have to trust you. You can both check the same reference and see whether the files match.</p>
+      <p class="lede" style="margin-top:-6px">Take a look around. You'll see what I mean.</p>
       <div class="herofoot">
         <a class="btn" href="#tour">Take the tour</a>
-        <a class="btn ghost" href="check.html">Verify your own packet</a>
+        <a class="btn ghost" href="check.html">Verify a packet</a>
       </div>
       <ul class="badges">
-        <li>Four sample packets</li>
         <li>Free verification</li>
-        <li>Local processing</li>
-        <li>No account required</li>
+        <li>Files stay on your device</li>
+        <li>No recipient account required</li>
       </ul>
     </div>
     <div class="cast">
@@ -274,10 +277,12 @@
 <main>
 
 <section class="wrap" id="tour">
-  <div class="sec-head"><span class="sec-num">01</span><h2>Pick your week.</h2></div>
-  <p class="sub">Four packets, four real folders of real text. Every fingerprint on this page is computed from those bytes as you read, and nothing is pre-recorded.</p>
+  <div class="sec-head"><span class="sec-num">01</span><h2>Let's try a few situations.</h2></div>
+  <p class="sub">You probably recognize at least one of these.</p>
+  <p class="sub">We've put together four small examples to show you how Snapshot works. Pick whichever sounds most familiar. You can walk through what was originally sent, what came back, and what Snapshot finds.</p>
 
   <div class="choices" id="choices"></div>
+  <p class="note" style="margin-top:4px">Go ahead. Try them.</p>
 
   <div class="walk" id="walk">
     <div class="walkbar">
@@ -290,257 +295,231 @@
 </section>
 
 <section class="wrap" id="three">
-  <div class="sec-head"><span class="sec-num">02</span><h2>Three reductions, one chain.</h2></div>
-  <p class="sub">The sealed packet is the input. Each step takes only what the last one produced, under rules written on this page.</p>
+  <div class="sec-head"><span class="sec-num">02</span><h2>How it works.</h2></div>
+  <p class="sub">There are three operations behind the reasoning demonstrated in this tour. They follow a natural progression: identify what changed, establish what follows, and reach a decision.</p>
   <div class="price">
     <div class="panel pad">
-      <p class="plantag">DIFFOPS &middot; steps 1-4</p>
-      <h3 style="font-size:1.2rem">What changed</h3>
-      <ul class="plain" style="margin-top:12px">
-        <li><b>Takes</b> two states: the folder as sealed, and the folder in front of you.</li>
-        <li><b>Returns</b> one step per difference, keyed to the file and the bytes it came from.</li>
-        <li><b>Refuses</b> to say why it changed, whether the change is good, or who may act on it.</li>
-      </ul>
+      <p class="plantag">DIFFOPS</p>
+      <h3 style="font-size:1.2rem">What changed?</h3>
+      <p class="note" style="margin-top:12px">Compare the original packet with the one in front of you.</p>
+      <p class="note">Identify the differences. Find the affected files. See what matches, what doesn't, and what is missing.</p>
+      <p class="note">No guessing about why something changed.</p>
     </div>
     <div class="panel pad">
-      <p class="plantag">DERVOPS &middot; step 5</p>
-      <h3 style="font-size:1.2rem">What follows</h3>
-      <ul class="plain" style="margin-top:12px">
-        <li><b>Takes</b> that difference and a rule set, each rule with an id and a scope.</li>
-        <li><b>Returns</b> the consequences, the rules that did not reach, and the nodes the rules cannot settle.</li>
-        <li><b>Refuses</b> to choose among the corrections, and never turns a gap into a guess.</li>
-      </ul>
+      <p class="plantag">DERVOPS</p>
+      <h3 style="font-size:1.2rem">What follows?</h3>
+      <p class="note" style="margin-top:12px">Once a difference is identified, what follows from it?</p>
+      <p class="note">Apply an explicit set of rules to establish the consequences. Identify what can be established and what remains unresolved.</p>
     </div>
     <div class="panel pad ink">
-      <p class="plantag">DECIOPS &middot; step 6</p>
-      <h3 style="font-size:1.2rem">What to do</h3>
-      <ul class="plain" style="margin-top:12px">
-        <li><b>Takes</b> the corrections the consequences leave open, and a cost model that is written down.</li>
-        <li><b>Returns</b> one selection, with the cost it was chosen on, what it needs first and what it forecloses.</li>
-        <li><b>Refuses</b> to derive, to widen the constraint set, or to act: selection is not execution.</li>
-      </ul>
+      <p class="plantag">DECIOPS</p>
+      <h3 style="font-size:1.2rem">What should be decided?</h3>
+      <p class="note" style="margin-top:12px">Once the consequences are established, a decision can be reached using an explicitly stated cost model.</p>
+      <p class="note">The reasoning and the basis for the decision remain visible.</p>
     </div>
   </div>
-  <p class="note" style="margin-top:18px">Snapshot ships the first of the three: seal, compare, locate, which are steps 1 to 4. The sheet and the card, steps 7 and 8, are the record of them. Steps 5 and 6 run here on the sample, with the rule set and the cost model written out on this page. They are not performed on your folder by the product.</p>
+  <div class="panel pad" style="margin-top:18px">
+    <p class="plantag" style="margin-bottom:8px">What does Snapshot itself do?</p>
+    <p class="note">The product provides the first four steps of the tour: sealing, comparison, identification, and reporting. The derivative and decisional demonstrations are additional examples of the operational framework, not features being performed on your own files.</p>
+  </div>
 </section>
 
 <section class="wrap" id="what">
-  <div class="sec-head"><span class="sec-num">03</span><h2>Seven things, one hash.</h2></div>
-  <p class="sub">What you get, and the steps where the tour just showed it.</p>
+  <div class="sec-head"><span class="sec-num">03</span><h2>See what Snapshot can do.</h2></div>
+  <p class="sub">Don't take our word for it. The tour gives you sample files to test the actual comparison process.</p>
+  <p class="sub">You can also bring your own packet and see how the verifier works.</p>
   <div class="panel pad">
+    <p class="plantag" style="margin-bottom:10px">Here's what the product provides</p>
     <table>
-      <thead><tr><th>Capability</th><th>Function</th><th>In the tour</th></tr></thead>
+      <thead><tr><th>Capability</th><th>What you can do</th></tr></thead>
       <tbody>
-        <tr><td>Seal</td><td>Create a packet manifest</td><td>step 1</td></tr>
-        <tr><td>Verify</td><td>Compare received files against the manifest</td><td>step 3</td></tr>
-        <tr><td>Detect</td><td>Identify edited, swapped, missing and extra files</td><td>step 3</td></tr>
-        <tr><td>Locate</td><td>Find a paragraph in the packet, and name the file and line</td><td>step 4</td></tr>
-        <tr><td>Identify</td><td>SHA-256 fingerprints for individual files</td><td>step 1</td></tr>
-        <tr><td>Document</td><td>Printable verification sheet</td><td>step 7</td></tr>
-        <tr><td>Scale</td><td>Command-line sealing and page marking</td><td>step 1, and every file's seal line</td></tr>
+        <tr><td>Seal</td><td>Create a reference for a collection of files</td></tr>
+        <tr><td>Verify</td><td>Check files against an existing reference</td></tr>
+        <tr><td>Detect</td><td>Identify changed, renamed, missing and additional files</td></tr>
+        <tr><td>Locate</td><td>Find a paragraph and identify its file and line</td></tr>
+        <tr><td>Identify</td><td>Examine individual SHA-256 fingerprints</td></tr>
+        <tr><td>Document</td><td>Produce a printable verification sheet</td></tr>
+        <tr><td>Scale</td><td>Use command-line sealing and page marking</td></tr>
       </tbody>
     </table>
-    <p class="note" style="margin-top:14px">The card, in step 8, is not on that list because it is not a capability: it is the twelve characters a person can compare by eye when there is no screen in the room.</p>
+    <p class="note" style="margin-top:16px">And there's a little something extra.</p>
+    <p class="note">The verification card gives you a twelve-character reference that is easier to compare by eye. The full manifest retains the complete fingerprint.</p>
+    <p class="note">It's a simple way to make a technical reference easier for people to use.</p>
   </div>
 </section>
 
 <section class="wrap" id="who">
-  <div class="sec-head"><span class="sec-num">04</span><h2>Anyone who hands over a file.</h2></div>
-  <p class="sub">And has to rely on it months later.</p>
-  <div class="panel pad">
-    <div class="price" style="grid-template-columns:1fr 1fr;gap:4px 26px">
-      <ul class="plain">
-        <li>Businesses exchanging contracts and schedules</li>
-        <li>Journalists and publishers checking what came back</li>
-        <li>Researchers and institutions holding reports and data</li>
+  <div class="sec-head"><span class="sec-num">04</span><h2>Think about the things you send.</h2></div>
+  <p class="sub">Consider how often important documents move between people.</p>
+  <div class="price">
+    <div class="panel pad">
+      <h3 style="font-size:1.05rem">At work</h3>
+      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
+        <li>An architect sends a drawing package to a contractor.</li>
+        <li>An engineer submits calculations for approval.</li>
+        <li>A business sends a contract for signature.</li>
+        <li>An accountant delivers financial statements for an audit.</li>
+        <li>A supplier receives a purchase order.</li>
+        <li>A company distributes its approved specifications.</li>
       </ul>
-      <ul class="plain">
-        <li>Records teams and office managers in law firms</li>
-        <li>Public-interest organizations handling disclosures</li>
-        <li>Individuals keeping their own documents</li>
+    </div>
+    <div class="panel pad">
+      <h3 style="font-size:1.05rem">In professional life</h3>
+      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
+        <li>An attorney submits exhibits for a filing.</li>
+        <li>A paralegal sends a discovery production.</li>
+        <li>A journalist shares documents with an editor.</li>
+        <li>A researcher distributes a dataset.</li>
+        <li>A publisher approves a final manuscript.</li>
+        <li>An organization submits a grant application.</li>
+      </ul>
+    </div>
+    <div class="panel pad">
+      <h3 style="font-size:1.05rem">In everyday life</h3>
+      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
+        <li>You receive paperwork when buying a home.</li>
+        <li>You send someone an important agreement.</li>
+        <li>You deliver photographs to a client.</li>
+        <li>You submit an academic paper.</li>
+        <li>You keep copies of estate planning documents.</li>
+        <li>You exchange records with an insurance company.</li>
       </ul>
     </div>
   </div>
+  <p class="note" style="margin-top:18px">Different situations. Same basic question: <b>is this the same document I originally had?</b></p>
 </section>
 
 <section class="wrap" id="use">
-  <div class="sec-head"><span class="sec-num">05</span><h2>Know what you sent. Know what you're looking at.</h2></div>
-  <p class="sub">A file gets emailed, submitted, approved, signed, downloaded or passed between people. Later, someone needs to know whether they are looking at the same file. You don't have to trust anyone's recollection, and you don't have to reread forty pages. You can check.</p>
-  <div class="panel pad">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px">
-      <div>
-        <p class="plantag" style="margin-bottom:6px">Seal a reference</p>
-        <p class="note">Take the folder as it stands and produce the manifest: a fingerprint for every file and one for the packet.</p>
-      </div>
-      <div>
-        <p class="plantag" style="margin-bottom:6px">Share the reference</p>
-        <p class="note">Hand the packet over with its seal line, its sheet and its card. Nothing else has to travel with it.</p>
-      </div>
-      <div>
-        <p class="plantag" style="margin-bottom:6px">Verify a file against it</p>
-        <p class="note">Drop what came back into the checker and each file is reported as matching, edited, swapped, missing or extra.</p>
-      </div>
-      <div>
-        <p class="plantag" style="margin-bottom:6px">Identify whether they match</p>
-        <p class="note">The twelve-character code on the card is the short form of the packet's fingerprint; the manifest holds the full fingerprint of every file. Use the manifest to check a file, the code to know the packet is the one you sealed.</p>
-      </div>
-    </div>
-    <p class="note" style="margin:18px 0 0;border-top:2px solid var(--ink);padding-top:12px">No accounts for recipients. No software to install. No need to rely on memory.</p>
-  </div>
-
-  <p class="plantag" style="margin:28px 0 12px">Where the question turns up</p>
+  <div class="sec-head"><span class="sec-num">05</span><h2>A few situations where this really matters.</h2></div>
+  <p class="sub">Six hand-offs, and the question arriving long after the file left your hands.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
     <div class="panel pad">
-      <h3 style="font-size:1.05rem">Design and construction</h3>
-      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
-        <li><b>Change orders.</b> A contractor says a change was approved. The approved package was sealed, so which revision was approved is a check rather than a recollection.</li>
-        <li><b>Submittals.</b> Calculations and specifications go to a reviewer. Months later the files under review can be compared with the files that were sent.</li>
-        <li><b>Inspection reports.</b> A report arrives before a repair or a purchase. The copy being relied on can be shown to be the copy that was delivered.</li>
-        <li><b>Bid packages.</b> The drawings a proposal was priced from are kept. A later package that differs is found by comparison, not by reading both.</li>
-      </ul>
+      <h3 style="font-size:1.05rem">The drawings you approved.</h3>
+      <p class="note" style="margin-top:10px">An architect sends a complete drawing package to a contractor.</p>
+      <p class="note">Three months later, there's a disagreement about which drawing revision was supplied.</p>
+      <p class="note">Rather than relying on everyone's recollection, the original reference can be used to check the files in question.</p>
     </div>
     <div class="panel pad">
-      <h3 style="font-size:1.05rem">Commercial</h3>
-      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
-        <li><b>Purchase orders.</b> A supplier keeps the order it received. A version that appears at invoicing is checked against it.</li>
-        <li><b>Executed agreements.</b> The final signed package is kept. A copy that circulates afterwards can be shown to match it or not.</li>
-        <li><b>Board resolutions.</b> The secretary keeps the package sent to directors and checks later copies against that reference.</li>
-        <li><b>Audits.</b> The statements delivered to the auditor are kept. Later copies are checked without rereading every page.</li>
-        <li><b>Insurance claims.</b> The policy, the claim and its attachments are kept. Copies swapped during handling are checked against them.</li>
-      </ul>
+      <h3 style="font-size:1.05rem">The contract that came back.</h3>
+      <p class="note" style="margin-top:10px">You've spent weeks negotiating a commercial agreement. Everyone finally agrees on the terms.</p>
+      <p class="note">You retain a reference to the final version.</p>
+      <p class="note">When the signed copy comes back, you can check whether it matches.</p>
     </div>
     <div class="panel pad">
-      <h3 style="font-size:1.05rem">Professional and everyday</h3>
-      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
-        <li><b>Home purchases.</b> The disclosure and signed package from closing are kept. Years later a copy is checked against it.</li>
-        <li><b>Photography and creative work.</b> Delivered images are kept. A question about whether one was replaced is answered by comparison.</li>
-        <li><b>Academic submissions.</b> The exact file sent through a portal is kept. A question about which version was submitted is settled by it.</li>
-        <li><b>Estate planning.</b> Finalized documents are kept. A digital copy that circulates later is checked against the retained version.</li>
-      </ul>
+      <h3 style="font-size:1.05rem">The documents you submitted.</h3>
+      <p class="note" style="margin-top:10px">You've sent fifteen exhibits to be filed or passed to another party.</p>
+      <p class="note">Later, someone questions whether a particular document contained a certain paragraph.</p>
+      <p class="note">You have a reference to the original files. You can check the returned packet and locate the relevant material.</p>
     </div>
     <div class="panel pad">
-      <h3 style="font-size:1.05rem">Software, specifications, publishing</h3>
-      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
-        <li><b>Releases.</b> Whether a distributed installer matches the release that was built.</li>
-        <li><b>Specifications.</b> Whether a manufacturer received the specification that was intended.</li>
-        <li><b>Operating manuals.</b> Whether every site is working from the same approved manual.</li>
-        <li><b>Marketing approvals.</b> Whether the published creative matches the deliverable that was approved.</li>
-      </ul>
+      <h3 style="font-size:1.05rem">The purchase order.</h3>
+      <p class="note" style="margin-top:10px">A supplier receives an order and begins preparing the work.</p>
+      <p class="note">When the invoice arrives, a different version of the purchase order is being circulated.</p>
+      <p class="note">The supplier can check the document against the original reference.</p>
     </div>
     <div class="panel pad">
-      <h3 style="font-size:1.05rem">Applications, research, records</h3>
-      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
-        <li><b>Grant proposals.</b> Whether the proposal under review is the proposal that was submitted.</li>
-        <li><b>Datasets.</b> Whether a shared dataset matches the original it came from.</li>
-        <li><b>Public applications.</b> Whether the copy on file matches the version that went in.</li>
-        <li><b>Transferred reports.</b> Whether a digital report received matches the one that was sent.</li>
-      </ul>
+      <h3 style="font-size:1.05rem">The photographs you delivered.</h3>
+      <p class="note" style="margin-top:10px">A photographer sends final images to a client.</p>
+      <p class="note">Months later, there's a question about whether a particular image was replaced or modified.</p>
+      <p class="note">The original reference provides a way to check.</p>
+    </div>
+    <div class="panel pad">
+      <h3 style="font-size:1.05rem">The software you downloaded.</h3>
+      <p class="note" style="margin-top:10px">A developer distributes a release package.</p>
+      <p class="note">A recipient wants to know whether the installer matches the original release.</p>
+      <p class="note">The fingerprint provides a direct comparison.</p>
     </div>
   </div>
+  <p class="note" style="margin-top:18px">These aren't unusual problems. They're ordinary situations where people need to know that the file they're looking at is the file they were given.</p>
 </section>
 
 <section class="wrap" id="handoffs">
-  <div class="sec-head"><span class="sec-num">06</span><h2>Prove exactly what they received.</h2></div>
-  <p class="sub">Three hand-offs. The question arrives long after the file has left your hands.</p>
-  <div class="price">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Here's the beauty of it.</h2></div>
+  <p class="sub">You don't need everyone to agree about what happened. You need a common reference.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
     <div class="panel pad">
-      <p class="plantag">The drawing set</p>
-      <h3 style="font-size:1.2rem">A sheet is swapped</h3>
-      <p class="note" style="margin-top:12px">Forty pages of drawings go out to the contractor. Three months later a wall is built in the wrong place, because one sheet changed somewhere between the drafts. The sealed package answers it: this is not the sheet that was sent.</p>
+      <p class="plantag">You seal it</p>
+      <p class="note" style="margin-top:8px">Snapshot creates a manifest containing the fingerprints of your files and the packet reference.</p>
     </div>
     <div class="panel pad">
-      <p class="plantag">The fifth draft</p>
-      <h3 style="font-size:1.2rem">A number moves</h3>
-      <p class="note" style="margin-top:12px">A thirty-page lease comes back after five rounds of drafting. Before anyone signs, the file in hand is compared with the baseline that was sealed. If a clause, a date or a figure was touched after it was agreed, the comparison names the file and the line.</p>
+      <p class="plantag">You share it</p>
+      <p class="note" style="margin-top:8px">Send the files and their reference materials to whoever needs them.</p>
+    </div>
+    <div class="panel pad">
+      <p class="plantag">They check it</p>
+      <p class="note" style="margin-top:8px">The recipient can use the free verifier to compare the files against the reference.</p>
     </div>
     <div class="panel pad ink">
-      <p class="plantag">The bundle</p>
-      <h3 style="font-size:1.2rem">Fifteen files go out</h3>
-      <p class="note" style="margin-top:12px">Fifteen documents go out as one bundle before a deadline. A paragraph is said to have been missing from the copy first received. The checker names the file and the line, instead of someone spending two hours rereading both copies.</p>
+      <p class="plantag">You both have an answer</p>
+      <p class="note" style="margin-top:8px">The comparison identifies whether the files match or where they differ.</p>
     </div>
   </div>
-  <div class="panel pad" style="margin-top:22px">
-    <div class="price" style="gap:18px 26px">
-      <div>
-        <p class="plantag" style="margin-bottom:6px">No guessing</p>
-        <p class="note">Every difference is named by file and line, not summarized as "something changed".</p>
-      </div>
-      <div>
-        <p class="plantag" style="margin-bottom:6px">No server uploads</p>
-        <p class="note">The hashing happens in the tab, so the documents never leave the machine they are on.</p>
-      </div>
-      <div>
-        <p class="plantag" style="margin-bottom:6px">No friction for them</p>
-        <p class="note">Whoever is holding the packet checks it free, in a browser, with no account and nothing to install.</p>
-      </div>
-    </div>
+  <div class="panel pad" style="margin-top:18px">
+    <p class="note">You don't need to trust their memory.</p>
+    <p class="note">They don't need to trust yours.</p>
+    <p class="note">You can independently check the same reference.</p>
+    <p class="note" style="border-top:2px solid var(--ink);margin-top:12px;padding-top:12px"><b>That's the point.</b></p>
+    <p class="note">No accounts for recipients. No software to install. No need to upload documents for hashing.</p>
   </div>
 </section>
 
 <section class="wrap" id="price">
-  <div class="sec-head"><span class="sec-num">07</span><h2>Free to check. Pay to seal.</h2></div>
-  <p class="sub">Checking is free for whoever is holding the packet. The person you need to convince should never have to pay to be convinced.</p>
+  <div class="sec-head"><span class="sec-num">07</span><h2>Free to verify. Pay to seal.</h2></div>
+  <p class="sub">We think checking a document should be free, especially when someone else is asking you to prove that the file you received is the right one.</p>
   <div class="panel pad" style="max-width:560px">
-    <p class="plantag">Checking</p>
-    <div class="pricetag">$0<span class="per">always, for whoever is holding the packet</span></div>
+    <p class="plantag">Verification</p>
+    <div class="pricetag">$0<span class="per">Always</span></div>
     <ul class="plain" style="margin-top:16px">
-      <li>Verify anything anyone sends you</li>
-      <li>Nothing to install and nothing to sign up for</li>
-      <li>The comparison runs in the tab, and the files stay there</li>
+      <li>Check a packet against its reference.</li>
+      <li>Verify individual files.</li>
+      <li>Identify differences.</li>
+      <li>No account required.</li>
+      <li>Nothing to install.</li>
     </ul>
-    <p class="note" style="margin-top:14px"><a href="check.html">Check a packet</a> without an account.</p>
+    <p class="note" style="margin-top:14px"><a href="check.html">Open the verifier</a>, or read on for sealing.</p>
   </div>
-  <p class="note" style="margin:26px 0 0">Sealing is on the paid plans.</p>
-  <div class="price" style="margin-top:16px">
+  <p class="note" style="margin:26px 0 0">The person receiving your files should never have to pay to verify them.</p>
+  <div class="price" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
     <div class="panel pad">
-      <p class="plantag">One person</p>
-      <div class="pricetag">$15<span class="per">a month, per account</span></div>
+      <p class="plantag">Individual account</p>
+      <div class="pricetag">$15<span class="per">a month</span></div>
       <ul class="plain" style="margin-top:16px">
-        <li>Seal as many packets as you like</li>
-        <li>Verify and locate, as often as you like</li>
-        <li>The command line, for sealing and marking pages at scale</li>
+        <li>Seal as many packets as you need.</li>
+        <li>Verify and locate as often as you need.</li>
+        <li>Command-line sealing and page marking.</li>
+        <li>One person, one account.</li>
+        <li>No usage counter.</li>
       </ul>
-      <p class="note" style="margin-top:14px">Runs on your own machine. No usage counter.</p>
     </div>
     <div class="panel pad ink">
-      <p class="plantag">A year</p>
-      <div class="pricetag">$105<span class="per">a year, paid once: seven months&rsquo; price for twelve</span></div>
+      <p class="plantag">Annual account</p>
+      <div class="pricetag">$105<span class="per">a year</span></div>
       <ul class="plain" style="margin-top:16px">
-        <li>The same account, the same everything</li>
-        <li>The annual figure is seven monthly payments, not a separate product</li>
-        <li>No minimum term on an individual account</li>
+        <li>The same account and the same features.</li>
+        <li>Seven monthly payments cover twelve months.</li>
+        <li>One person. One account.</li>
       </ul>
-      <p class="note" style="margin-top:14px">One account, one person. A firm is billed on its own, per seat.</p>
-    </div>
-    <div class="panel pad">
-      <p class="plantag">A firm</p>
-      <div class="pricetag">$350<span class="per">a seat a month</span></div>
-      <ul class="plain" style="margin-top:16px">
-        <li>Ten seats minimum: $3,500 a month</li>
-        <li>One bill for the whole office</li>
-      </ul>
-      <p class="note" style="margin-top:14px">Per seat, so it follows the size of the office.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="limits">
-  <div class="sec-head"><span class="sec-num">08</span><h2>What a hash proves. What it doesn't.</h2></div>
-  <p class="sub">Three questions are easy to run together, and a fingerprint answers only the first. These belong in the product's identity, not in the small print.</p>
+  <div class="sec-head"><span class="sec-num">08</span><h2>One important thing about verification.</h2></div>
+  <p class="sub">A fingerprint answers a very specific question: does this file contain exactly the same bytes as the file represented by the reference? That's what SHA-256 allows us to establish.</p>
+  <p class="sub">There are other questions, too.</p>
   <div class="panel pad">
     <table>
-      <thead><tr><th>Question</th><th>What the hash answers</th></tr></thead>
+      <thead><tr><th>Question</th><th>What the fingerprint establishes</th></tr></thead>
       <tbody>
-        <tr><td>Integrity</td><td>The bytes in front of you are the bytes in the reference, or they are not.</td></tr>
-        <tr><td>Provenance</td><td>Nothing on its own. A hash does not establish who created, sent, received or approved the file.</td></tr>
-        <tr><td>Delivery</td><td>Nothing on its own. A hash does not establish when, or whether, anyone received it.</td></tr>
+        <tr><td>Integrity</td><td>Whether the files match byte-for-byte</td></tr>
+        <tr><td>Provenance</td><td>Not who created, sent or approved a file</td></tr>
+        <tr><td>Delivery</td><td>Not when or whether someone received it</td></tr>
       </tbody>
     </table>
     <ul class="plain" style="padding-left:20px;display:grid;gap:9px;margin:16px 0 0">
-      <li>A matching hash establishes byte identity, not factual truth.</li>
-      <li>A manifest provides a reference for subsequent comparisons, and nothing beyond that.</li>
-      <li>Verification does not independently establish completeness or lawful acquisition.</li>
-      <li>Local processing means the documents need not be uploaded to a verification server.</li>
+      <li>A matching fingerprint establishes byte identity.</li>
+      <li>It doesn't independently establish authorship, authorization, delivery or factual accuracy.</li>
+      <li>That's an important distinction. We want you to know exactly what you're getting.</li>
     </ul>
   </div>
 </section>
@@ -548,11 +527,14 @@
 <section class="wrap" id="close">
   <div class="close">
     <div>
-      <h2>Don't take anyone's word for it. Verify the document.</h2>
-      <p class="sub" style="margin:14px 0">The original. The copy. The evidence. The record. Know whether the bytes match.</p>
+      <h2>Your files have a memory now.</h2>
+      <p class="sub" style="margin:14px 0">Think about all the things you've sent, signed, submitted, approved and received.</p>
+      <p class="sub">Wouldn't it be nice to know that when you look at one of those files again, you can check whether it's the same one?</p>
+      <p class="sub">That's Snapshot.</p>
+      <p class="sub" style="margin-bottom:16px">Have a look. Try it yourself.</p>
       <div class="herofoot" style="margin-top:0">
         <a class="btn" href="check.html">Verify a packet</a>
-        <a class="btn ghost" href="#tour">Walk the tour again</a>
+        <a class="btn ghost" href="#tour">Take the tour again</a>
       </div>
     </div>
     <div class="closefigs">
@@ -569,7 +551,9 @@
 <footer>
   <div class="wrap">
     <span class="brandline">Snapshot</span>
-    <p>Independent document integrity verification. Hashing happens in this tab with the browser's own SHA-256. No list, no folder and no quote is sent anywhere.</p>
+    <p>Independent document integrity verification.</p>
+    <p>SHA-256 fingerprinting · Browser-based hashing · Verifiable references</p>
+    <p>Your documents are hashed locally. No document upload is required for hashing.</p>
   </div>
 </footer>
 
@@ -1010,8 +994,8 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
   const PACKETS = {
     intact: {
       tag: "A",
-      title: "Nothing happened.",
-      blurb: "Four files sealed on Friday, opened on Monday. This is the answer you want in writing, and it is worth having.",
+      title: "Everything is exactly as it was.",
+      blurb: "You sent four files on Friday. Someone sends them back on Monday. Same files. Same contents. Nothing changed. It's nice to know for certain.",
       files: AGREEMENT,
       arrive: {},
       arrived: "Nothing changed on the way. Same four files, same names, same bytes, same seal line on each one.",
@@ -1023,8 +1007,8 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
     },
     edited: {
       tag: "B",
-      title: "One number moved.",
-      blurb: "The same agreement came back signed. Payment terms read ninety days where they read thirty. The filename never changed.",
+      title: "Something changed.",
+      blurb: "You sent an agreement with payment due in thirty days. The agreement comes back saying ninety days. The filename is exactly the same. Would you notice? Snapshot does.",
       files: AGREEMENT,
       arrive: { edit: { path: "supply-agreement.txt", from: "thirty (30) days", to: "ninety (90) days" } },
       arrived: "Two words changed between the seal and the folder you are holding: thirty (30) became ninety (90) in supply-agreement.txt. The seal line at the end of that file was left where it was.",
@@ -1037,8 +1021,8 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
     },
     renamed: {
       tag: "C",
-      title: "The exhibit was renamed.",
-      blurb: "Four files went out. The last one came back as exhibit-3-invoices (1).txt. Nothing is lost; the folder is not the folder.",
+      title: "Where did that file go?",
+      blurb: "You sent four exhibits. When the packet comes back, one has a different name. Maybe nothing happened to the contents. Maybe something did. Let's check.",
       files: EXHIBITS,
       arrive: { drop: "exhibit-3-invoices.txt", rename: { from: "exhibit-3-invoices.txt", to: "exhibit-3-invoices (1).txt" } },
       arrived: "The last exhibit came back under a different name. Same bytes, same seal line, a name that was never in the bundle.",
@@ -1050,8 +1034,8 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
     },
     swapped: {
       tag: "D",
-      title: "One exhibit was swapped.",
-      blurb: "Two exhibits traded places. The valuation now sits in the photographs file, seal line and all.",
+      title: "These aren't in the right places.",
+      blurb: "You sent four exhibits. Two come back swapped. All the files are there, but something isn't right. Snapshot helps you identify what happened.",
       files: EXHIBITS,
       arrive: { replace: { path: "exhibit-2-photographs.txt", with: "exhibit-1-valuation.txt" } },
       arrived: "The photographs exhibit came back holding the valuation's pages. The seal line at the end of it is the valuation's seal line, not its own.",
