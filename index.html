@@ -174,6 +174,16 @@
   .sheet td:first-child{font-family:var(--mono);text-transform:none;letter-spacing:0;font-size:11.5px;color:var(--ink)}
   .sheet td:last-child{font-size:10.5px}
   .choicegrid{display:flex;gap:10px;flex-wrap:wrap}
+  .doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  @media(max-width:680px){.doors{grid-template-columns:1fr}}
+  .door{text-align:left;background:#fff;border:var(--edge);box-shadow:var(--shadow-sm);padding:12px 14px;
+    cursor:pointer;font:inherit;color:var(--ink);transition:transform .1s ease,box-shadow .1s ease}
+  .door:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow)}
+  .door:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .door b{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:12.5px;line-height:1.2}
+  .door span{display:block;margin-top:5px;font-size:12px;line-height:1.45;color:var(--ink-3)}
+  .rail b.you{background:var(--red);border-color:var(--red);color:#fff}
+  .scenehead{font-family:var(--display);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
   .muted{color:var(--ink-3);font-size:12.5px}
   .tick{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;color:var(--ink-2)}
   .tick li::before{content:"/ ";color:var(--red);font-weight:700}
@@ -239,7 +249,7 @@
       <div class="kicker">Document integrity · verification</div>
       <h1>Don't take anyone's word for it.<br><span class="hl">Verify the document.</span></h1>
       <p class="lede">The original. The copy. The evidence. The record. The packet is sealed before it leaves your hands, and anyone holding it later can tell whether a page was swapped. Snapshot takes a cryptographic fingerprint of a document packet and tells you whether the material in front of you is byte for byte the material that was sealed. The checking happens in this tab. Nothing is uploaded, because nothing needs to be.</p>
-      <p class="lede" style="margin-top:-6px">Four packets are planted in this page, on purpose. Pick one and you will be walked through the whole chain in eight steps - the seal, the return, the difference, the paragraph, what follows from it, and which correction to take - with no file of your own to find and nothing to install.</p>
+      <p class="lede" style="margin-top:-6px">Four packets are planted in this page, on purpose. Pick one and you walk it the way you would walk a real folder: choose what to check, choose what to do with what you find, and watch what each choice costs. No file of your own to find, nothing to install.</p>
       <div class="herofoot">
         <a class="btn" href="#tour">Take the tour</a>
         <a class="btn ghost" href="check.html">Verify your own packet</a>
@@ -1101,7 +1111,7 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
     ],
   };
 
-  const state = { key: null, set: null, arrived: null, result: null, family: null, facts: null, derived: null, decided: null, step: 1, busy: false };
+  const state = { key: null, set: null, arrived: null, result: null, family: null, facts: null, derived: null, decided: null, step: 1, picked: null, ending: null, trail: [], busy: false };
 
   // ---------- the choice cards ----------
   const buildChoices = () => {
@@ -1126,6 +1136,9 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
     const p = PACKETS[key];
     state.key = key;
     state.step = 1;
+    state.picked = null;
+    state.ending = null;
+    state.trail = [];
     state.result = null;
     state.set = await E.seal(p.files);
     const arrival = E.arrive(state.set, p.arrive);
@@ -1144,29 +1157,27 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
     $("walk").scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const goto = (n) => {
-    state.step = n;
+  const go = (to) => {
+    if (String(to).startsWith("end:")) { state.ending = String(to).slice(4); }
+    else if (to === "outcome") { state.ending = null; state.step = "outcome"; }
+    else { state.ending = null; state.step = Number(to); }
     render();
     const top = $("walk");
     if (top) top.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const render = () => {
-    if (state.step === 0) {
-      $("rail").innerHTML = STEPS.map((label) => `<b class="done">${esc(label)}</b>`).join("");
-      $("step").innerHTML = stepDone();
-      wire(0);
-      return;
-    }
     const p = PACKETS[state.key];
-    $("rail").innerHTML = STEPS.map((label, i) =>
-      `<b class="${i + 1 === state.step ? "now" : i + 1 < state.step ? "done" : ""}">${i + 1} ${esc(label)}</b>`
-    ).join("");
+    $("rail").innerHTML = state.trail
+      .map((t, i) => `<b class="${i === state.trail.length - 1 ? "you" : "done"}">${esc(t)}</b>`)
+      .join("");
     const body = $("step");
-    body.innerHTML = [stepSealed, stepArrived, stepCompared, stepLocated, stepDerived, stepDecided, stepSheet, stepCard][state.step - 1](p);
-    wire(state.step);
-    if (state.step === 7) fillSheet();
-    if (state.step === 8) fillCard();
+    if (state.ending) body.innerHTML = endingHTML();
+    else if (state.step === "outcome") body.innerHTML = outcomeHTML();
+    else body.innerHTML = [stepSealed, stepArrived, stepCompared, stepLocated, stepDerived, stepDecided, stepSheet, stepCard][state.step - 1](p);
+    wire();
+    if (state.step === 7 && !state.ending) fillSheet();
+    if (state.step === 8 && !state.ending) fillCard();
   };
 
   const fileTable = (rows) => `<table class="sheet">
@@ -1187,7 +1198,10 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
       <p>Each file has its own fingerprint, and the list of those fingerprints is hashed again into one packet hash. The first twelve characters of that hash are the code on the card. Change one byte in one file and the whole chain changes, which is why the list is worth more than a folder of files.</p>
       ${fileTable(state.set.list)}
       <p class="note" style="margin:0">The seal line on the end of each file is the file's own fingerprint, written into the file. That is what lets a printed page be tied back to a packet.</p>
-      <div class="stepfoot"><button class="btn" type="button" data-next="2">Now let what came back in</button></div>`;
+      <div class="doors">
+        <button class="door" type="button" data-go="2"><b>Let what came back in</b><span>the same names, whatever the bytes are now</span></button>
+        <button class="door" type="button" data-go="3"><b>Compare without opening it</b><span>straight to the verdict</span></button>
+      </div>`;
   };
 
   // ---------- 2 ----------
@@ -1196,7 +1210,9 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
       <p>${esc(p.arrived)}</p>
       ${p.arrive.edit || p.arrive.replace ? `<p class="note" style="margin:0">The change was made to the bytes, deliberately, so that the comparison on the next step has something true to find. Nothing about the result is written into this page in advance.</p>` : ""}
       ${fileTable(state.arrived)}
-      <div class="stepfoot"><button class="btn" type="button" data-next="3">Compare them</button></div>`;
+      <div class="doors">
+        <button class="door" type="button" data-go="3"><b>Compare them</b><span>every file, by its bytes</span></button>
+      </div>`;
 
   // ---------- 3 ----------
   const stepCompared = (p) => {
@@ -1207,7 +1223,13 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
       <div class="verdict ${r.same ? "good" : "bad"}" role="status">${esc(r.verdict)}</div>
       ${r.lines.length ? `<output class="answers">${esc(r.lines.join("\n"))}</output>` : `<output class="answers">no differences</output>`}
       <p>${esc(p.meaning)}</p>
-      <div class="stepfoot"><button class="btn" type="button" data-next="4">Put it to work: find the words</button></div>`;
+      <div class="doors">
+        <button class="door" type="button" data-go="4"><b>Quote the clause as you remember it</b><span>a paragraph, found by its exact bytes</span></button>
+        ${r.same
+          ? `<button class="door" type="button" data-go="7"><b>Print the sheet</b><span>the record, with the packet hash on it</span></button>`
+          : `<button class="door" type="button" data-go="5"><b>Ask what follows from it</b><span>the rule set, applied to this difference</span></button>
+        <button class="door" type="button" data-go="end:accepted"><b>Accept the folder</b><span>keep it as it stands and carry on</span></button>`}
+      </div>`;
   };
 
   // ---------- 4 ----------
@@ -1228,7 +1250,10 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
       </div>
       <div class="verdict idle" id="findVerdict" role="status">Nothing searched yet.</div>
       <output class="lines" id="findLines"></output>
-      <div class="stepfoot"><button class="btn" type="button" data-next="5">Next: the sheet</button></div>`;
+      <div class="doors">
+        <button class="door" type="button" data-go="5"><b>Ask what follows from it</b><span>the rule set, applied to the difference you found</span></button>
+        <button class="door" type="button" data-go="7"><b>Go straight to the sheet</b><span>the record, without the reasoning</span></button>
+      </div>`;
   };
 
   const wireFind = () => {
@@ -1283,7 +1308,10 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
         ? `<div class="answers" style="background:var(--red)">${d.open.map((o) => `<b>${esc(o.id)}</b> ${esc(o.scope)}\n${esc(o.why)}`).join("\n\n")}</div>`
         : `<div class="verdict idle">Nothing undetermined: every input these rules need is in the packet.</div>`}
       <p class="note" style="margin:0">${esc(d.stopped)}</p>
-      <div class="stepfoot"><button class="btn" type="button" data-next="6">Now choose a correction</button></div>`;
+      <div class="doors">
+        <button class="door" type="button" data-go="6"><b>Choose a correction</b><span>the paths, the cost model, and your call</span></button>
+        <button class="door" type="button" data-go="end:stopped"><b>Stop at what follows</b><span>the consequences, with nothing chosen</span></button>
+      </div>`;
   };
 
   // ---------- 6 ----------
@@ -1297,7 +1325,9 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
       <p>Selection takes the corrections the difference leaves open, the constraint set and a cost model that is written down, and reduces them to one. Here the difference is empty, so there is nothing to correct and nothing to select. Selection is not execution: with nothing missing, nothing is chosen and nothing is done.</p>
       <div class="verdict idle">no admissible correction: the packet arrived as it was sealed</div>
       <p class="note" style="margin:0">${model}</p>
-      <div class="stepfoot"><button class="btn" type="button" data-next="7">Next: the sheet</button></div>`;
+      <div class="doors">
+        <button class="door" type="button" data-go="7"><b>Turn it into a record</b><span>the sheet and the card</span></button>
+      </div>`;
     }
     const c = s.chosen;
     const rows = s.order.map((p) => `<tr><td>${esc(p.id)}</td><td>${p.reversible ? "reversible" : "irreversible"}</td><td>${p.lead}</td><td>${esc(p.do)}</td></tr>`).join("");
@@ -1307,11 +1337,13 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
       <p>Each correction is written down with the two things the cost model reads - whether it can be undone, and how long it takes - and with the authority it needs. The order below is computed from those, so a tie never depends on the order the paths happened to be written in.</p>
       <p class="note" style="margin:0">${model}</p>
       <table><thead><tr><th>Path</th><th>Class</th><th>Lead</th><th>Correction</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="verdict good">selected ${esc(c.id)} - ${c.reversible ? "reversible" : "irreversible"} - ${c.lead} day${c.lead === 1 ? "" : "s"}</div>
+      <div class="verdict good">the model selects ${esc(c.id)} - ${c.reversible ? "reversible" : "irreversible"} - ${c.lead} day${c.lead === 1 ? "" : "s"}</div>
       <div class="answers"><b>selected on</b> ${esc(COST_MODEL.order[0])}, then ${esc(COST_MODEL.order[1])}, then ${esc(COST_MODEL.order[2])}; ${rest} other path${rest === 1 ? "" : "s"} ranked below it
 <b>needs first</b> ${esc(c.needs)}
 <b>forecloses</b> ${esc(c.forecloses)}${d.open.length ? `\n<b>still undetermined</b> ${d.open.map((o) => esc(o.id)).join(", ")} - selection cannot settle ${d.open.length === 1 ? "it" : "them"}; the authority that owns each one has to` : ""}</div>
-      <div class="stepfoot"><button class="btn" type="button" data-next="7">Next: the sheet</button></div>`;
+      <p class="plantag" style="margin:16px 0 0">Your call</p>
+      <div class="doors">${s.order.map((x) => `<button class="door" type="button" data-go="outcome" data-pick="${esc(x.id)}"><b>${esc(x.id)} - ${esc(x.do)}</b><span>${x.reversible ? "reversible" : "irreversible"} - ${x.lead} day${x.lead === 1 ? "" : "s"} - forecloses ${esc(x.forecloses)}</span></button>`).join("")}
+      </div>`;
   };
 
   // ---------- 7 ----------
@@ -1321,7 +1353,10 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
       <div id="sheetSlot"></div>
       <div class="stepfoot">
         <button class="btn ghost" type="button" id="printSheet">Print the sheet</button>
-        <button class="btn" type="button" data-next="8">Next: the card</button>
+      </div>
+      <div class="doors">
+        <button class="door" type="button" data-go="8"><b>Sign it with the card</b><span>twelve characters a person can compare</span></button>
+        <button class="door" type="button" data-go="end:done"><b>Finish here</b><span>your route, and what it established</span></button>
       </div>`;
 
   const sheetHTML = () => {
@@ -1357,7 +1392,9 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
       <div class="stepfoot">
         <button class="btn ghost" type="button" id="printCard">Print the card</button>
         <button class="btn ghost" type="button" id="otherCard">Try a card from another packet</button>
-        <button class="btn" type="button" data-next="0">That is the whole thing</button>
+      </div>
+      <div class="doors">
+        <button class="door" type="button" data-go="end:done"><b>That is the whole thing</b><span>your route, and what it established</span></button>
       </div>`;
 
   const cardHTML = () => {
@@ -1410,9 +1447,54 @@ if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngin
   };
 
   // ---------- the finish ----------
-  const stepDone = () => `
+  // ---------- the fork: your call, and what it costs ----------
+  const outcomeHTML = () => {
+    const model = state.decided.chosen;
+    const mine = state.picked === "model" || !state.picked ? model : PATHS[state.key].find((x) => x.id === state.picked);
+    const same = mine && model && mine.id === model.id;
+    return `
+      <h3>Your call</h3>
+      <p>You took ${esc(mine.id)}: ${esc(mine.do)}. It needs ${esc(mine.needs)} first, and it forecloses ${esc(mine.forecloses)}.</p>
+      <div class="verdict ${same ? "good" : "idle"}">${same ? "the stated cost model selects the same path" : `the stated cost model ranks ${esc(model.id)} first - ${esc(model.do)}`}</div>
+      ${same ? "" : `<p>${mine.reversible ? "Both paths can be undone." : "Yours cannot be undone, and an irreversible step needs the higher bar and a named authority that this packet does not establish."} The model's path is ${model.reversible ? "reversible" : "irreversible"} with ${model.lead} day${model.lead === 1 ? "" : "s"} of lead time; yours is ${mine.reversible ? "reversible" : "irreversible"} with ${mine.lead} day${mine.lead === 1 ? "" : "s"}.</p>`}
+      <div class="doors">
+        <button class="door" type="button" data-go="7"><b>Turn it into a record</b><span>the sheet and the card, whatever was chosen</span></button>
+        <button class="door" type="button" data-go="end:done"><b>Finish here</b><span>your route, and what it established</span></button>
+      </div>`;
+  };
+
+  const endingHTML = () => {
+    const trail = state.trail.length
+      ? `<div class="answers"><b>your route</b>\n${state.trail.map((t, i) => `${i + 1}. ${esc(t)}`).join("\n")}</div>`
+      : "";
+    const again = `<div class="doors"><button class="door" type="button" data-close="1"><b>Take another packet</b><span>a different folder, a different problem</span></button><a class="door" href="check.html" style="text-decoration:none;color:var(--ink)"><b>Use a folder of your own</b><span>the same interface, your documents</span></a></div>`;
+    if (state.ending === "stopped") {
+      return `
+      <h3>You stopped at the difference</h3>
+      <p>The comparison named what changed, and nothing has followed from it. That is a real answer and a partial one: what the rules require, which correction is cheapest, and what any of them forecloses are still open.</p>
+      <div class="verdict idle">stopped before the rules were applied</div>
+      ${trail}
+      <div class="doors">
+        <button class="door" type="button" data-go="5"><b>Go back and ask what follows</b><span>the rule set, applied to this exact difference</span></button>
+        <button class="door" type="button" data-close="1"><b>Put the folder down</b><span>take another packet</span></button>
+      </div>`;
+    }
+    if (state.ending === "accepted") {
+      return `
+      <h3>You took the folder as it arrived</h3>
+      <p>The comparison named what differs, and the folder on the desk is what gets relied on from here. The card that came with the packet still points at the sealed folder, not this one, so a later check keeps saying the same thing.</p>
+      <div class="verdict bad">the seal and the folder disagree, and the folder was kept</div>
+      ${trail}
+      ${again}`;
+    }
+    const picked = state.picked && state.picked !== "model" ? PATHS[state.key].find((x) => x.id === state.picked) : null;
+    const model = state.decided.chosen;
+    const note = picked && model && picked.id !== model.id
+      ? `<p class="note">You took ${esc(picked.id)}; the stated cost model ranks ${esc(model.id)} first. Both are recorded above, and the distance between them is the distance between your call and the model's.</p>`
+      : "";
+    return `
       <h3>That is the whole chain</h3>
-      <p>Eight steps: a list of fingerprints, a comparison, a paragraph found by its exact bytes, what follows from the difference, the correction chosen and the cost it was chosen on, a sheet, and a card with twelve characters on it. No account, no upload, no server in the middle. The folder you just walked through never left this tab.</p>
+      <p>A list of fingerprints, a comparison, a paragraph found by its exact bytes, what follows from the difference, the correction chosen and the cost it was chosen on, a sheet, and a card with twelve characters on it. No account, no upload, no server in the middle. The folder you walked through never left this tab.</p>
       <div class="answers">diffops   the folder as it arrived, file by file
 dervops   what the rule set requires, and what it cannot settle
 deciops   one correction, the cost it was chosen on, what it forecloses
@@ -1420,12 +1502,11 @@ seal      one list, one hash per file
 locate    a paragraph, by its exact bytes
 document  a sheet that needs no software
 carry     twelve characters a person can compare</div>
-      <p>The rule set in step 5 and the cost model in step 6 are written into this page for the sample. The product seals, compares, locates, prints and hands you the card; the derivation and the selection are here so the whole chain is visible, not because they run on your folder.</p>
-      <p>Now do it with a folder of your own. <a href="check.html">Check a packet</a> takes two picks: the packet list and the folder. That is the whole interface.</p>
-      <div class="stepfoot">
-        <button class="btn ghost" type="button" data-close="1">Walk another packet</button>
-        <a class="btn" href="check.html">Use my own folder</a>
-      </div>`;
+      ${trail}
+      ${note}
+      <p>The rule set and the cost model are written into this page for the sample. The product seals, compares, locates, prints and hands you the card; the derivation and the selection run here so the whole chain is visible, not because they run on your folder.</p>
+      ${again}`;
+  };
 
   const closeWalk = () => {
     $("walk").classList.remove("on");
@@ -1434,12 +1515,16 @@ carry     twelve characters a person can compare</div>
     $("choices").scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const wire = (n) => {
-    for (const btn of $("step").querySelectorAll("[data-next]"))
-      btn.addEventListener("click", () => goto(Number(btn.dataset.next)));
-    for (const btn of $("step").querySelectorAll("[data-close]"))
-      btn.addEventListener("click", closeWalk);
-    if (n === 4) wireFind();
+  const wire = () => {
+    for (const el of $("step").querySelectorAll("[data-go]"))
+      el.addEventListener("click", () => {
+        if (el.dataset.pick) state.picked = el.dataset.pick;
+        state.trail.push(el.querySelector("b").textContent);
+        go(el.dataset.go);
+      });
+    for (const el of $("step").querySelectorAll("[data-close]"))
+      el.addEventListener("click", closeWalk);
+    if (state.step === 4 && !state.ending) wireFind();
   };
 
   // ---------- qr ----------
