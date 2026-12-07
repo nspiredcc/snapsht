@@ -86,8 +86,6 @@
   td:first-child{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);font-size:13px}
   .price{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
   @media(max-width:940px){.price{grid-template-columns:1fr}}
-  .price--pair{grid-template-columns:1fr 1fr}
-  @media(max-width:940px){.price--pair{grid-template-columns:1fr}}
   .pricetag{font-family:var(--display);font-size:clamp(2.6rem,6vw,3.4rem);line-height:.9;letter-spacing:.01em;text-transform:uppercase}
   .pricetag .per{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-3);letter-spacing:0;text-transform:none;margin-top:6px}
   .panel.ink .pricetag .per,.panel.ink .note{color:#cfc9ba}
@@ -492,7 +490,7 @@
     <p class="note" style="margin-top:14px"><a href="check.html">Check a packet</a> without an account.</p>
   </div>
   <p class="note" style="margin:26px 0 0">The checker is open today. Sealing opens with the release.</p>
-  <div class="price price--pair" style="margin-top:16px">
+  <div class="price" style="margin-top:16px">
     <div class="panel pad">
       <p class="plantag">One person</p>
       <div class="pricetag">$15<span class="per">a month, per account</span></div>
@@ -509,9 +507,19 @@
       <ul class="plain" style="margin-top:16px">
         <li>The same account, the same everything</li>
         <li>The annual figure is seven monthly payments, not a separate product</li>
-        <li>No minimum term, and no seat price above it</li>
+        <li>No minimum term on an individual account</li>
       </ul>
-      <p class="note" style="margin-top:14px">One account, one person. There is no larger plan to be sold up to.</p>
+      <p class="note" style="margin-top:14px">One account, one person. A firm is billed on its own, per seat.</p>
+    </div>
+    <div class="panel pad">
+      <p class="plantag">A firm</p>
+      <div class="pricetag">$300<span class="per">a seat a month, the starting price</span></div>
+      <ul class="plain" style="margin-top:16px">
+        <li>Ten seats minimum: $3,000 a month at the starting price</li>
+        <li>$350 a seat is the standard, and the minimum holds at either figure</li>
+        <li>One bill for every seat in the office</li>
+      </ul>
+      <p class="note" style="margin-top:14px">Seats, not per-firm pricing: the bill moves with the number of people using it.</p>
     </div>
   </div>
 </section>
