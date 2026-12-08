@@ -1,1776 +1,2259 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Snapshot - take the tour</title>
-<link rel="icon" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Crect width="200" height="200" fill="%23f2eee3"/%3E%3Cg fill="none" stroke="%230b0b0b" stroke-width="10"%3E%3Ccircle cx="100" cy="100" r="87"/%3E%3Ccircle cx="100" cy="100" r="59" stroke-width="5"/%3E%3Ccircle cx="100" cy="100" r="31" stroke-width="5"/%3E%3C/g%3E%3Ccircle cx="100" cy="100" r="9" fill="%23c8102e"/%3E%3C/svg%3E'>
-<meta name="description" content="Four document packets are planted in this page. Choose one and walk it through sealing, verification, location, the sheet and the card. Every number is computed in the tab with the browser's own SHA-256. Nothing is uploaded." />
-<style>
-  :root{
-    --paper:#f2eee3; --card:#ffffff; --ink:#0b0b0b; --ink-2:#2f2c26; --ink-3:#6d685c;
-    --hair:#c9c3b2; --red:#c8102e;
-    --display:Impact,"Haettenschweiler","Arial Narrow Bold","Franklin Gothic Heavy","Anton",system-ui,sans-serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    --edge:3px solid var(--ink);
-    --shadow:7px 7px 0 var(--ink);
-    --shadow-sm:4px 4px 0 var(--ink);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92;margin:0}
-  p{margin:0 0 1em}
-  a{color:var(--ink)}
-  nav{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;border-bottom:var(--edge)}
-  .navin{max-width:1080px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:18px;justify-content:space-between}
-  .brand{font-family:var(--display);text-transform:uppercase;letter-spacing:.16em;font-size:15px;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-  .brand svg{width:20px;height:20px;display:block}
-  .navlinks{display:flex;gap:20px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-family:var(--display)}
-  .navlinks a{color:#fff;text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
-  .navlinks a:hover{border-bottom-color:var(--red)}
-  .navcta{display:none!important}
-  @media(max-width:760px){.navlinks{display:none}.navcta{display:inline-block!important}}
-  @media(max-width:760px){.navin{gap:10px}}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snapshot - Take the Tour</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f2eee3'/%3E%3Cg fill='none' stroke='%230b0b0b' stroke-width='10'%3E%3Ccircle cx='100' cy='100' r='87'/%3E%3Ccircle cx='100' cy='100' r='59' stroke-width='5'/%3E%3Ccircle cx='100' cy='100' r='31' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='100' cy='100' r='9' fill='%23c8102e'/%3E%3C/svg%3E">
+  <meta name="description" content="Snapshot: Verify document integrity. Prevent errors and disputes with a simple tool that ensures files match exactly. Take the tour and see how it works." />
 
-  header{position:relative;overflow:hidden;padding:56px 0 44px;
-    background-image:radial-gradient(var(--hair) .8px, transparent .8px);background-size:6px 6px}
-  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-  @media(max-width:860px){.hero{grid-template-columns:1fr;align-items:start}}
-  .kicker{display:inline-block;font-family:var(--display);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
-    background:var(--red);color:#fff;padding:4px 9px;margin-bottom:18px}
-  h1{font-size:clamp(2.5rem,6vw,4.4rem);max-width:15ch;line-height:.98}
-  h1 .hl{display:block;width:fit-content;background:var(--ink);color:#fff;padding:.02em .12em .08em;
-    box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .lede{margin-top:20px;font-size:clamp(1rem,1.5vw,1.15rem);color:var(--ink-2);max-width:54ch}
-  .herofoot{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .badges{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0;padding:0}
-  .badges li{font-family:var(--display);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--ink);background:var(--card);border:2px solid var(--ink);padding:5px 9px}
+  <style>
+    :root {
+      --paper: #f2eee3;
+      --card: #ffffff;
+      --ink: #0b0b0b;
+      --ink-2: #2f2c26;
+      --ink-3: #6d685c;
+      --hair: #c9c3b2;
+      --red: #c8102e;
 
-  .cast{position:relative;padding-bottom:6px}
-  .castfigs{display:flex;align-items:center;justify-content:center;min-height:320px}
-  .mark{display:block;width:100%;height:auto;filter:drop-shadow(8px 8px 0 rgba(11,11,11,.15))}
-  .mark--hero{width:300px;max-width:100%;--line:var(--ink);--fill:var(--ink)}
-  @media(max-width:860px){.castfigs{min-height:250px}.mark--hero{width:220px}}
-  .castlabels{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-  .castlabels span{font-family:var(--display);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-    border:2px solid var(--ink);padding:5px 9px;background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+      --display: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Heavy", "Anton", system-ui, sans-serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --edge: 3px solid var(--ink);
+      --shadow: 7px 7px 0 var(--ink);
+      --shadow-sm: 4px 4px 0 var(--ink);
+    }
 
-  section{padding:46px 0;border-top:var(--edge);scroll-margin-top:66px}
-  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
-  .sec-num{font-family:var(--display);font-size:11px;letter-spacing:.12em;background:var(--red);color:#fff;padding:3px 8px;line-height:1.4}
-  h2{font-size:clamp(1.7rem,3.8vw,2.5rem)}
-  .sub{color:var(--ink-2);max-width:66ch;margin:14px 0 22px}
-  .panel{background:var(--card);border:var(--edge);box-shadow:var(--shadow);overflow:hidden}
-  .panel.ink{background:var(--ink);color:#fff}
-  .pad{padding:22px}
-  .field label{display:block;font-family:var(--display);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
-  .field .hint{display:block;font-size:12.5px;color:var(--ink-3);margin-top:8px;line-height:1.5}
-  textarea{width:100%;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:11px 12px;resize:vertical;min-height:92px}
-  output{display:block}
-  .verdict{margin-top:18px;padding:12px 14px;border:var(--edge);font-family:var(--display);text-transform:uppercase;
-    letter-spacing:.07em;font-size:13px;line-height:1.5;background:var(--card);color:var(--ink)}
-  .verdict.good{box-shadow:var(--shadow-sm)}
-  .verdict.bad{background:var(--ink);color:#fff}
-  .verdict.idle{background:var(--paper);border-style:dashed;box-shadow:none;font-size:12px;letter-spacing:.05em;color:var(--ink-2)}
-  .lines{margin:12px 0 0;font-family:var(--mono);font-size:12.5px;line-height:1.7;white-space:pre-wrap;color:var(--ink-2)}
-  .id{font-family:var(--mono);font-size:12.5px;background:var(--paper);border:2px solid var(--ink);padding:1px 5px}
-  table{width:100%;border-collapse:collapse;font-size:12.5px;border:2px solid var(--ink)}
-  th{text-align:left;font-family:var(--display);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;
-    background:var(--ink);color:#fff;padding:8px 10px}
-  td{padding:9px 10px;border-bottom:1px solid var(--hair);color:var(--ink-2);font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
-  tr:last-child td{border-bottom:0}
-  td:first-child{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);font-size:13px;
-    word-break:normal;white-space:nowrap;padding-right:14px}
-  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-  @media(max-width:940px){.price{grid-template-columns:1fr}}
-  .pricetag{font-family:var(--display);font-size:clamp(2.6rem,6vw,3.4rem);line-height:.9;letter-spacing:.01em;text-transform:uppercase}
-  .pricetag .per{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-3);letter-spacing:0;text-transform:none;margin-top:6px}
-  .panel.ink .pricetag .per,.panel.ink .note{color:#cfc9ba}
-  .plantag{font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
-  .panel.ink .plantag{color:#fff;opacity:.75}
-  ul.plain{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink-2);line-height:1.7}
-  .panel.ink ul.plain{color:#ece7db}
-  .note{font-size:12.5px;color:var(--ink-3);line-height:1.6}
-  .answers{font-family:var(--mono);font-size:12.5px;line-height:1.8;margin:0;background:var(--ink);color:#ece7db;padding:16px;border:2px solid var(--ink);white-space:pre-wrap}
-  .answers b{color:#fff;font-weight:700}
-  .btn{appearance:none;font-family:var(--display);text-transform:uppercase;letter-spacing:.09em;font-size:14px;
-       border:var(--edge);background:var(--ink);color:#fff;padding:11px 18px;cursor:pointer;
-       box-shadow:var(--shadow-sm);transition:transform .1s ease,box-shadow .1s ease;text-decoration:none;display:inline-block}
-  .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
-  .btn.ghost{background:#fff;color:var(--ink)}
-  .btn.small{font-size:12px;padding:8px 13px}
-  .btn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
-  .close{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-  @media(max-width:760px){.close{grid-template-columns:1fr}}
-  .close h2{max-width:20ch}
-  .closefigs{display:flex;align-items:center;justify-content:flex-end}
-  .closefigs .mark--small{width:124px;--line:var(--ink);--fill:var(--ink)}
-  /* the card */
-  .card{max-width:440px;background:#fff;border:var(--edge);box-shadow:var(--shadow);padding:20px 20px 16px;position:relative;
-    display:grid;grid-template-columns:1fr auto;gap:14px 18px}
-  .card::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:radial-gradient(var(--ink) .9px, transparent .9px);background-size:8px 8px;opacity:.08}
-  .card>*{position:relative;z-index:1}
-  .card__top{display:flex;align-items:center;gap:8px;grid-column:1/-1}
-  .card__top svg{width:17px;height:17px;--line:var(--ink);--fill:var(--ink)}
-  .card__top b{font-family:var(--display);font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
-  .card__top i{font-family:var(--display);font-style:normal;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
-    background:var(--red);color:#fff;padding:2px 6px;margin-left:auto}
-  .card__code{grid-column:1/-1;font-family:var(--display);font-size:clamp(1.6rem,4.4vw,2.05rem);letter-spacing:.03em;
-    line-height:1;margin:2px 0 0;white-space:nowrap}
-  .card__meta{align-self:end;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-2);padding-bottom:4px}
-  .card__qr{width:160px;min-width:120px;background:#fff;align-self:end}
-  .card__qr svg{display:block;width:100%;height:auto}
-  @media(max-width:560px){ .card{grid-template-columns:1fr} .card__qr{width:220px;max-width:100%;margin-top:2px} }
-  .card__say{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:10px;font-family:var(--mono);
-    font-size:11.5px;line-height:1.5;color:var(--ink-2)}
-  .card__line{grid-column:1/-1;font-family:var(--mono);font-size:9px;line-height:1.55;color:var(--ink-2);
-    overflow-wrap:anywhere;word-break:normal;border-top:1px solid rgba(11,11,11,.18);padding-top:7px;
-    -webkit-user-select:text;user-select:text}
-  .codefield{margin-top:20px;max-width:420px}
-  .codefield input[type=text]{width:100%;font-family:var(--mono);font-size:15px;letter-spacing:.14em;
-    text-transform:uppercase;background:#fff;border:2px solid var(--ink);padding:10px 12px;color:var(--ink)}
-  .codefield .hint{display:block;font-size:12.5px;color:var(--ink-3);margin-top:8px;line-height:1.5}
-  .cardnote{display:inline-block;margin-top:8px;font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-  .cardnote.good{background:var(--ink);color:#fff;padding:4px 8px}
-  .cardnote.bad{background:var(--red);color:#fff;padding:4px 8px}
+    * {
+      box-sizing: border-box;
+    }
 
-  footer{border-top:var(--edge);background:var(--ink);color:#cfc9ba;padding:24px 0 54px;font-size:12.5px}
-  footer p{margin:0}
-  footer .brandline{font-family:var(--display);letter-spacing:.16em;text-transform:uppercase;color:#fff;font-size:12px;display:block;margin-bottom:8px}
+    html {
+      scroll-behavior: smooth;
+    }
 
-  /* ---- the tour ---- */
-  .choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 0}
-  @media(max-width:820px){.choices{grid-template-columns:1fr}}
-  .choice{text-align:left;background:var(--card);border:var(--edge);box-shadow:var(--shadow-sm);padding:18px;
-    display:grid;gap:9px;align-content:start;cursor:pointer;font:inherit;color:var(--ink);
-    transition:transform .1s ease,box-shadow .1s ease}
-  .choice:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
-  .choice:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-  .choice[aria-pressed="true"]{background:var(--ink);color:#fff}
-  .choice[aria-pressed="true"] p,.choice[aria-pressed="true"] .choice__meta{color:#d8d2c4}
-  .choice__tag{font-family:var(--display);font-size:10.5px;letter-spacing:.16em;background:var(--red);color:#fff;
-    padding:2px 7px;width:fit-content}
-  .choice h3{font-size:1.12rem;letter-spacing:.02em;line-height:1.02}
-  .choice p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
-  .choice__meta{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--ink-3)}
-  .walk{margin-top:28px;display:none}
-  .walk.on{display:block}
-  .rail{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--display);font-size:10px;letter-spacing:.1em;
-    text-transform:uppercase;margin-bottom:12px}
-  .rail b{background:var(--card);border:2px solid var(--ink);padding:5px 9px;font-weight:400;color:var(--ink-2)}
-  .rail b.done{background:var(--ink);color:#fff}
-  .rail b.now{background:var(--red);color:#fff;border-color:var(--red)}
-  .walkbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
-  .walkbar .who{font-family:var(--display);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
-  .stepbody>*+*{margin-top:14px}
-  .stepbody h3{font-size:clamp(1.25rem,2.6vw,1.6rem);margin-bottom:2px}
-  .stepfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-  .sheet td:first-child{font-family:var(--mono);text-transform:none;letter-spacing:0;font-size:11.5px;color:var(--ink)}
-  .sheet td:last-child{font-size:10.5px}
-  .choicegrid{display:flex;gap:10px;flex-wrap:wrap}
-  .doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-  @media(max-width:680px){.doors{grid-template-columns:1fr}}
-  .door{text-align:left;background:#fff;border:var(--edge);box-shadow:var(--shadow-sm);padding:12px 14px;
-    cursor:pointer;font:inherit;color:var(--ink);transition:transform .1s ease,box-shadow .1s ease}
-  .door:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow)}
-  .door:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-  .door b{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:12.5px;line-height:1.2}
-  .door span{display:block;margin-top:5px;font-size:12px;line-height:1.45;color:var(--ink-3)}
-  .rail b.you{background:var(--red);border-color:var(--red);color:#fff}
-  .scenehead{font-family:var(--display);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-  .muted{color:var(--ink-3);font-size:12.5px}
-  .tick{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;color:var(--ink-2)}
-  .tick li::before{content:"/ ";color:var(--red);font-weight:700}
-  @media print{
-    nav,header,section:not(#sheetprint),footer{display:none!important}
-    body{background:#fff}
-    #sheetprint{display:block!important;border:0;padding:0}
-    #sheetprint .panel{border:0;box-shadow:none}
-  }
-  @media print{
-    body.cardprint nav,body.cardprint header,body.cardprint footer,body.cardprint section:not(#cardprint){display:none!important}
-    body.cardprint{background:#fff}
-    body.cardprint #cardprint{display:block!important;border:0;padding:0}
-    body.cardprint #cardprint .card{max-width:104mm;box-shadow:none}
-    body.cardprint #cardprint .card__line{font-size:8.5px}
-    body.cardprint #cardprint .card__qr{width:150px}
-  }
-</style>
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: .01em;
+      line-height: .98;
+    }
+
+    p {
+      margin: 0 0 1em;
+    }
+
+    a {
+      color: var(--ink);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--ink);
+      color: #fff;
+      border-bottom: var(--edge);
+    }
+
+    .navin {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 11px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 20px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-family: var(--display);
+    }
+
+    .navlinks a {
+      color: #fff;
+      text-decoration: none;
+      padding: 3px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .navlinks a:hover {
+      border-bottom-color: var(--red);
+    }
+
+    .navcta {
+      display: none !important;
+    }
+
+    @media (max-width: 760px) {
+      .navlinks {
+        display: none;
+      }
+
+      .navcta {
+        display: inline-block !important;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .navin {
+        gap: 10px;
+      }
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 56px 0 44px;
+      background-image: radial-gradient(var(--hair) .8px, transparent .8px);
+      background-size: 6px 6px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      max-width: 15ch;
+      line-height: .98;
+    }
+
+    h1 .hl {
+      display: block;
+      width: fit-content;
+      background: var(--ink);
+      color: #fff;
+      padding: .02em .12em .08em;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .lede {
+      margin-top: 20px;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--ink-2);
+      max-width: 54ch;
+    }
+
+    .herofoot {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badges {
+      list-style: none;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 26px 0 0;
+      padding: 0;
+    }
+
+    .badges li {
+      font-family: var(--display);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--card);
+      border: 2px solid var(--ink);
+      padding: 5px 9px;
+    }
+
+    .cast {
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .castfigs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    .mark {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(8px 8px 0 rgba(11, 11, 11, .15));
+    }
+
+    .mark--hero {
+      width: 300px;
+      max-width: 100%;
+      --line: var(--ink);
+      --fill: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .castfigs {
+        min-height: 250px;
+      }
+
+      .mark--hero {
+        width: 220px;
+      }
+    }
+
+    .castlabels {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .castlabels span {
+      font-family: var(--display);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      padding: 5px 9px;
+      background: var(--card);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      border: 2px solid var(--ink);
+    }
+
+    th {
+      text-align: left;
+      font-family: var(--display);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 400;
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 10px;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--hair);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td:first-child {
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ink);
+      font-size: 13px;
+      word-break: normal;
+      white-space: nowrap;
+      padding-right: 14px;
+    }
+
+    .verdict {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border: var(--edge);
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .verdict.good {
+      box-shadow: var(--shadow);
+    }
+
+    .verdict.bad {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .verdict.idle {
+      background: var(--paper);
+      border: var(--edge);
+      box-shadow: none;
+      font-size: 12px;
+      letter-spacing: .05em;
+      color: var(--ink-2);
+    }
+
+    .lines {
+      margin: 12px 0 0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      color: var(--ink-2);
+    }
+
+    .id {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      padding: 1px 5px;
+    }
+
+    /* ---- page sections ---- */
+    section {
+      padding: 46px 0;
+      border-top: var(--edge);
+      scroll-margin-top: 66px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sec-num {
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: .12em;
+      background: var(--red);
+      color: #fff;
+      padding: 3px 8px;
+      line-height: 1.4;
+    }
+
+    .sub {
+      color: var(--ink-2);
+      max-width: 66ch;
+      margin: 14px 0 22px;
+    }
+
+    .note {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+
+    .muted {
+      color: var(--ink-3);
+      font-size: 12.5px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: var(--edge);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel.ink {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .pad {
+      padding: 22px;
+    }
+
+    .plantag {
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin: 0 0 12px;
+    }
+
+    .panel.ink .plantag {
+      color: #fff;
+      opacity: .75;
+    }
+
+    .price {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 940px) {
+      .price {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pricetag {
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 6vw, 3.4rem);
+      line-height: .9;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .pricetag .per {
+      display: block;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-3);
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 6px;
+    }
+
+    .panel.ink .pricetag .per,
+    .panel.ink .note {
+      color: #cfc9ba;
+    }
+
+    ul.plain {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+
+    .panel.ink ul.plain {
+      color: #ece7db;
+    }
+
+    .answers {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.8;
+      margin: 0;
+      background: var(--ink);
+      color: #ece7db;
+      padding: 16px;
+      border: 2px solid var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .answers b {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn {
+      appearance: none;
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-size: 14px;
+      border: var(--edge);
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 18px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform .1s ease, box-shadow .1s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .btn.ghost {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn.small {
+      font-size: 12px;
+      padding: 8px 13px;
+    }
+
+    .btn:disabled {
+      opacity: .38;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .close {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+    }
+
+    @media (max-width: 760px) {
+      .close {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .close h2 {
+      max-width: 20ch;
+    }
+
+    .closefigs {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .closefigs .mark--small {
+      width: 124px;
+      --line: var(--ink);
+      --fill: var(--ink);
+    }
+
+    /* ---- the card ---- */
+    .card {
+      max-width: 440px;
+      background: #fff;
+      border: var(--edge);
+      box-shadow: var(--shadow);
+      padding: 20px 20px 16px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px 18px;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--ink) .9px, transparent .9px);
+      background-size: 8px 8px;
+      opacity: .08;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card__top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      grid-column: 1 / -1;
+    }
+
+    .card__top svg {
+      width: 17px;
+      height: 17px;
+      --line: var(--ink);
+      --fill: var(--ink);
+    }
+
+    .card__top b {
+      font-family: var(--display);
+      font-size: 14px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .card__top i {
+      font-family: var(--display);
+      font-style: normal;
+      font-size: 9.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      background: var(--red);
+      color: #fff;
+      padding: 2px 6px;
+      margin-left: auto;
+    }
+
+    .card__code {
+      grid-column: 1 / -1;
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 4.4vw, 2.05rem);
+      letter-spacing: .03em;
+      line-height: 1;
+      margin: 2px 0 0;
+      white-space: nowrap;
+    }
+
+    .card__meta {
+      align-self: end;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      padding-bottom: 4px;
+    }
+
+    .card__qr {
+      width: 160px;
+      min-width: 120px;
+      background: #fff;
+      align-self: end;
+    }
+
+    .card__qr svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 560px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+
+      .card__qr {
+        width: 220px;
+        max-width: 100%;
+        margin-top: 2px;
+      }
+    }
+
+    .card__say {
+      grid-column: 1 / -1;
+      border-top: 2px solid var(--ink);
+      padding-top: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    .card__line {
+      grid-column: 1 / -1;
+      font-family: var(--mono);
+      font-size: 9px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      overflow-wrap: anywhere;
+      word-break: normal;
+      border-top: 1px solid rgba(11, 11, 11, .18);
+      padding-top: 7px;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .codefield {
+      margin-top: 20px;
+      max-width: 420px;
+    }
+
+    .codefield input[type="text"] {
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 15px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+      color: var(--ink);
+    }
+
+    .codefield .hint {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .cardnote {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .cardnote.good {
+      background: var(--ink);
+      color: #fff;
+      padding: 4px 8px;
+    }
+
+    .cardnote.bad {
+      background: var(--red);
+      color: #fff;
+      padding: 4px 8px;
+    }
+
+    /* ---- the tour ---- */
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 22px 0 0;
+    }
+
+    @media (max-width: 820px) {
+      .choices {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice {
+      text-align: left;
+      background: var(--card);
+      border: var(--edge);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      display: grid;
+      gap: 9px;
+      align-content: start;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+
+    .choice:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow);
+    }
+
+    .choice:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .choice[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .choice[aria-pressed="true"] p,
+    .choice[aria-pressed="true"] .choice__meta {
+      color: #d8d2c4;
+    }
+
+    .choice__tag {
+      font-family: var(--display);
+      font-size: 10.5px;
+      letter-spacing: .16em;
+      background: var(--red);
+      color: #fff;
+      padding: 2px 7px;
+      width: fit-content;
+    }
+
+    .choice h3 {
+      font-size: 1.12rem;
+      letter-spacing: .02em;
+      line-height: 1.02;
+      margin: 0;
+    }
+
+    .choice p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .choice__meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-3);
+    }
+
+    .walk {
+      margin-top: 28px;
+      display: none;
+    }
+
+    .walk.on {
+      display: block;
+    }
+
+    .rail {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-family: var(--display);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .rail b {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      padding: 5px 9px;
+      font-weight: 400;
+      color: var(--ink-2);
+    }
+
+    .rail b.done {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .rail b.you {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .walkbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .walkbar .who {
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+
+    .stepbody > * + * {
+      margin-top: 14px;
+    }
+
+    .stepbody h3 {
+      font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+      margin-bottom: 2px;
+    }
+
+    .stepfoot {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .sheet td:first-child {
+      font-family: var(--mono);
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    .sheet td:last-child {
+      font-size: 10.5px;
+    }
+
+    .choicegrid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .doors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .doors {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .door {
+      text-align: left;
+      background: #fff;
+      border: var(--edge);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 14px;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+
+    .door:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow);
+    }
+
+    .door:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .door b {
+      display: block;
+      font-family: var(--display);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      font-size: 12.5px;
+      line-height: 1.2;
+    }
+
+    .door span {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-3);
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--display);
+      font-size: 11.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .field .hint {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    textarea {
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 11px 12px;
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    output {
+      display: block;
+    }
+
+    .scenehead {
+      font-family: var(--display);
+      font-size: 10.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .tick {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .tick li::before {
+      content: "/ ";
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    #sheetprint,
+    #cardprint {
+      display: none;
+    }
+
+    @media print {
+      nav,
+      header,
+      main,
+      footer {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      body:not(.cardprint) #sheetprint {
+        display: block !important;
+      }
+
+      body.cardprint #cardprint {
+        display: block !important;
+      }
+
+      #sheetprint .panel,
+      #cardprint .card {
+        border: 0;
+        box-shadow: none;
+      }
+
+      #cardprint .card {
+        max-width: 104mm;
+      }
+
+      #cardprint .card__line {
+        font-size: 8.5px;
+      }
+
+      #cardprint .card__qr {
+        width: 150px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="reticle" viewBox="0 0 200 200">
-    <g fill="none" stroke="var(--line)" stroke-linecap="butt">
-      <circle cx="100" cy="100" r="87" stroke-width="8"/>
-      <line x1="100" y1="6" x2="100" y2="42" stroke-width="8"/>
-      <line x1="100" y1="158" x2="100" y2="194" stroke-width="8"/>
-      <line x1="6" y1="100" x2="42" y2="100" stroke-width="8"/>
-      <line x1="158" y1="100" x2="194" y2="100" stroke-width="8"/>
-      <circle cx="100" cy="100" r="59" stroke-width="4"/>
-      <circle cx="100" cy="100" r="31" stroke-width="4"/>
-      <line x1="100" y1="69" x2="100" y2="57" stroke-width="4"/>
-      <line x1="100" y1="131" x2="100" y2="143" stroke-width="4"/>
-      <line x1="69" y1="100" x2="57" y2="100" stroke-width="4"/>
-      <line x1="131" y1="100" x2="143" y2="100" stroke-width="4"/>
-      <path d="M100 47 L106 60 L94 60 Z" fill="var(--fill)" stroke="none"/>
-    </g>
-    <circle cx="100" cy="100" r="9" fill="var(--fill)"/>
-    <circle cx="100" cy="100" r="3" fill="#ffffff"/>
-  </symbol>
-</svg>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <symbol id="reticle" viewBox="0 0 200 200">
+      <g fill="none" stroke="var(--ink)" stroke-linecap="butt">
+        <circle cx="100" cy="100" r="87" stroke-width="8"/>
+        <line x1="100" y1="6" x2="100" y2="42" stroke-width="8"/>
+        <line x1="100" y1="158" x2="100" y2="194" stroke-width="8"/>
+        <line x1="6" y1="100" x2="42" y2="100" stroke-width="8"/>
+        <line x1="158" y1="100" x2="194" y2="100" stroke-width="8"/>
+        <circle cx="100" cy="100" r="59" stroke-width="4"/>
+        <circle cx="100" cy="100" r="31" stroke-width="4"/>
+        <line x1="69" y1="100" x2="57" y2="100" stroke-width="4"/>
+        <line x1="131" y1="100" x2="143" y2="100" stroke-width="4"/>
+        <line x1="6" y1="69" x2="42" y2="69" stroke-width="4"/>
+        <line x1="158" y1="69" x2="194" y2="69" stroke-width="4"/>
+        <path d="M100 47 L106 60 L94 60 Z" fill="var(--fill)" stroke="none"/>
+      </g>
+      <circle cx="100" cy="100" r="9" fill="var(--fill)"/>
+      <circle cx="100" cy="100" r="3" fill="#ffffff"/>
+    </symbol>
+  </svg>
 
-<nav>
-  <div class="navin">
-    <a class="brand" href="#tour">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#reticle" style="--line:#fff;--fill:#fff"/></svg>
-      Snapshot
-    </a>
-    <div class="navlinks">
-      <a href="#tour">The tour</a>
-      <a href="#three">How it works</a>
-      <a href="#what">What you get</a>
-      <a href="#price">Price</a>
-      <a href="check.html">Verify a packet</a>
+  <nav>
+    <div class="navin">
+      <a class="brand" href="#tour">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#reticle" style="--line:#fff;--fill:#fff"/></svg>
+        Snapshot
+      </a>
+      <div class="navlinks">
+        <a href="#tour">The tour</a>
+        <a href="#three">How it works</a>
+        <a href="#what">What you get</a>
+        <a href="#price">Price</a>
+        <a href="check.html">Verify a packet</a>
+      </div>
+      <a class="btn small navcta" href="#tour">Start</a>
     </div>
-    <a class="btn small navcta" href="#tour">Start</a>
-  </div>
-</nav>
+  </nav>
 
-<header>
-  <div class="wrap hero">
-    <div>
-      <div class="kicker">Document integrity · Independent verification</div>
-      <h1>Have you ever wanted a photographic memory?<br><span class="hl">You're welcome.</span></h1>
-      <p class="lede">Not literally. Better.</p>
-      <p class="lede" style="margin-top:-6px">Remember exactly which document you sent someone? Which version they received? Whether the file sitting in front of you today is the same one you approved six months ago?</p>
-      <p class="lede" style="margin-top:-6px">Most of us can't. And we shouldn't have to.</p>
-      <p class="lede" style="margin-top:-6px">Snapshot gives your files a memory. It remembers what each one is today, so later you can see whether the copy in front of you is still the same file.</p>
-      <p class="lede" style="margin-top:-6px">And here's the best part: you don't have to trust the other person. They don't have to trust you. You can both check the same reference and see whether the files match.</p>
-      <p class="lede" style="margin-top:-6px">Take a look around. You'll see what I mean.</p>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="kicker">Document integrity · Independent verification</div>
+        <h1>Have you ever wanted a photographic memory?<br><span class="hl">You're welcome.</span></h1>
+        <p class="lede">Not literally. Better.</p>
+        <p class="lede" style="margin-top:-6px">Remember exactly which document you sent someone? Which version they received? Which version you approved six months ago?</p>
+        <p class="lede" style="margin-top:-6px">Most of us can't. And we shouldn't have to.</p>
+        <p class="lede" style="margin-top:-6px">Snapshot gives your files a memory. It remembers what each one is today, so later you can see whether the copy in front of you is still the same.</p>
+        <p class="lede" style="margin-top:-6px">And here's the best part: you don't have to trust the other person. They don't have to trust you. You can both check the same reference and see whether the files match.</p>
+        <p class="lede" style="margin-top:-6px">Take a look around. You'll see what I mean.</p>
+        <div class="herofoot">
+          <a class="btn" href="#tour">Take the tour</a>
+          <a class="btn ghost" href="check.html">Verify a packet</a>
+        </div>
+        <ul class="badges">
+          <li>Free verification</li>
+          <li>Files stay on your device</li>
+          <li>No recipient account required</li>
+        </ul>
+      </div>
+      <div class="cast">
+        <div class="castfigs">
+          <svg class="mark mark--hero" viewBox="0 0 200 200" role="img" aria-label="A targeting reticle"><use href="#reticle"/></svg>
+        </div>
+        <div class="castlabels">
+          <span>Are these the same bytes?</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="wrap" id="tour">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Let's try a few situations.</h2></div>
+      <p class="sub">You probably recognize at least one of these.</p>
+      <p class="sub">We've put together four small examples to show you how Snapshot works. Pick whichever sounds most familiar. You can walk through what was originally sent, what came back, and what Snapshot finds.</p>
+
+      <div class="choices" id="choices"></div>
+      <p class="note" style="margin-top: 4px">Go ahead. Try them.</p>
+
+      <div class="walk" id="walk">
+        <div class="walkbar">
+          <span class="who" id="walkWho"></span>
+          <button class="btn ghost" id="restart" type="button">Choose another packet</button>
+        </div>
+        <div class="rail" id="rail"></div>
+        <div class="panel pad stepbody" id="step"></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="three">
+      <div class="sec-head"><span class="sec-num">02</span><h2>How it works.</h2></div>
+      <p class="sub">There are three operations behind the reasoning demonstrated in this tour. They follow a natural progression: identify what changed, establish what follows, and reach a decision.</p>
+      <div class="price">
+        <div class="panel pad">
+          <p class="plantag">DIFFOPS</p>
+          <h3 style="font-size: 1.2rem">What changed?</h3>
+          <p class="note" style="margin-top: 12px">Compare the original packet with the one in front of you.</p>
+          <p class="note">Identify the differences. Find the affected files. See what matches, what doesn't, and what is missing.</p>
+          <p class="note">No guessing about why something changed.</p>
+        </div>
+        <div class="panel pad">
+          <p class="plantag">DERVOPS</p>
+          <h3 style="font-size: 1.2rem">What follows?</h3>
+          <p class="note" style="margin-top: 12px">Once a difference is identified, what follows from it?</p>
+          <p class="note">Apply an explicit set of rules to establish the consequences. Identify what can be established and what remains unresolved.</p>
+        </div>
+        <div class="panel pad ink">
+          <p class="plantag">DECIOPS</p>
+          <h3 style="font-size: 1.2rem">What should be decided?</h3>
+          <p class="note" style="margin-top: 12px">Once the consequences are established, a decision can be reached using an explicitly stated cost model.</p>
+          <p class="note">The reasoning and the basis for the decision remain visible.</p>
+        </div>
+      </div>
+      <div class="panel pad" style="margin-top: 18px">
+        <p class="plantag" style="margin-bottom: 8px">What does Snapshot itself do?</p>
+        <p class="note">The product provides the first four steps of the tour: sealing, comparison, identification, and reporting. The derivative and decisional demonstrations are additional examples of the operational framework, not features being performed on your own files.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="what">
+      <div class="sec-head"><span class="sec-num">03</span><h2>What you get</h2></div>
+      <p class="sub">Don't take our word for it. The tour gives you sample files to test the actual comparison process.</p>
+      <p class="sub">You can also bring your own packet and see how the verifier works.</p>
+      <div class="panel pad">
+        <p class="plantag" style="margin-bottom: 10px">Here's what the product provides</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>What you can do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Seal</td>
+              <td>Create a reference for a collection of files</td>
+            </tr>
+            <tr>
+              <td>Verify</td>
+              <td>Check files against an existing reference</td>
+            </tr>
+            <tr>
+              <td>Detect</td>
+              <td>Identify changed, renamed, missing and additional files</td>
+            </tr>
+            <tr>
+              <td>Locate</td>
+              <td>Find a paragraph and identify its file and line</td>
+            </tr>
+            <tr>
+              <td>Identify</td>
+              <td>Examine individual SHA-256 fingerprints</td>
+            </tr>
+            <tr>
+              <td>Document</td>
+              <td>Produce a printable verification sheet</td>
+            </tr>
+            <tr>
+              <td>Scale</td>
+              <td>Use command-line sealing and page marking</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top: 16px">And there's a little something extra.</p>
+        <p class="note">The verification card gives you a twelve-character reference that is easier to compare by eye, the full manifest retains the complete fingerprint.</p>
+        <p class="note">It's a simple way to make a technical reference easier for people to use.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="price">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Pricing</h2></div>
+      <div class="price">
+        <div class="panel pad">
+          <p class="plantag">Free verification</p>
+          <div class="pricetag">$0<span class="per">Always</span></div>
+          <ul class="plain" style="margin-top: 16px">
+            <li>Check a packet against its reference.</li>
+            <li>Verify individual files.</li>
+            <li>Identify differences.</li>
+            <li>No account required.</li>
+            <li>Nothing to install.</li>
+          </ul>
+        </div>
+        <div class="panel pad ink">
+          <p class="plantag">Individual account</p>
+          <div class="pricetag">$15<span class="per">a month</span></div>
+          <ul class="plain" style="margin-top: 16px">
+            <li>Seal as many packets as you need.</li>
+            <li>Verify and locate as often as you need.</li>
+            <li>Command-line sealing and page marking.</li>
+            <li>One person, one account.</li>
+            <li>No usage counter.</li>
+          </ul>
+        </div>
+        <div class="panel pad ink">
+          <p class="plantag">Annual account</p>
+          <div class="pricetag">$105<span class="per">a year</span></div>
+          <ul class="plain" style="margin-top: 16px">
+            <li>The same account and the same features.</li>
+            <li>Seven monthly payments cover twelve months.</li>
+            <li>One person. One account.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="who">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Use Cases</h2></div>
+      <div class="price">
+        <div class="panel pad">
+          <p class="plantag" style="margin-bottom: 10px">At work</p>
+          <ul class="plain" style="margin-top: 10px; font-size: 13.5px; line-height: 1.65">
+            <li>An architect sends a drawing package to a contractor.</li>
+            <li>An engineer submits calculations for approval.</li>
+            <li>A business sends a contract for signature.</li>
+            <li>An accountant delivers financial statements for an audit.</li>
+            <li>A supplier receives a purchase order.</li>
+            <li>A company distributes its approved specifications.</li>
+          </ul>
+        </div>
+        <div class="panel pad">
+          <p class="plantag" style="margin-bottom: 10px">In professional life</p>
+          <ul class="plain" style="margin-top: 10px; font-size: 13.5px; line-height: 1.65">
+            <li>An attorney files court exhibits.</li>
+            <li>A paralegal sends a discovery production.</li>
+            <li>A journalist shares documents with an editor.</li>
+            <li>A researcher distributes a dataset.</li>
+            <li>A publisher approves a final manuscript.</li>
+            <li>An organization submits a grant application.</li>
+          </ul>
+        </div>
+        <div class="panel pad">
+          <p class="plantag" style="margin-bottom: 10px">In everyday life</p>
+          <ul class="plain" style="margin-top: 10px; font-size: 13.5px; line-height: 1.65">
+            <li>You receive paperwork when buying a home.</li>
+            <li>You send someone an important agreement.</li>
+            <li>You deliver photographs to a client.</li>
+            <li>You submit an academic paper.</li>
+            <li>You keep copies of estate planning documents.</li>
+            <li>You exchange records with an insurance company.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="margin-top: 18px">Different situations. Same basic question: <b>is this the same document I originally had?</b></p>
+    </section>
+
+    <section class="wrap" id="use">
+      <div class="sec-head"><span class="sec-num">06</span><h2>The Beauty of It</h2></div>
+      <p class="sub">You don't need everyone to agree about what happened. You need a common reference.</p>
+      <div class="price">
+        <div class="panel pad">
+          <p class="plantag">You seal it</p>
+          <p class="note" style="margin-top: 8px">Snapshot creates a manifest containing the fingerprints of your files and the packet reference.</p>
+        </div>
+        <div class="panel pad">
+          <p class="plantag">You share it</p>
+          <p class="note" style="margin-top: 8px">Send the files and their reference materials to whoever needs them.</p>
+        </div>
+        <div class="panel pad ink">
+          <p class="plantag">They check it</p>
+          <p class="note" style="margin-top: 8px">The recipient can use the free verifier to compare the files against the reference.</p>
+        </div>
+      </div>
+      <div class="panel pad" style="margin-top: 18px">
+        <p class="plantag" style="margin-bottom: 10px">What does Snapshot itself do?</p>
+        <p class="note">The product provides the first four steps of the tour: sealing, comparison, identification, and reporting. The derivative and decisional demonstrations are additional examples of the operational framework, not features being performed on your own files.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="start">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Get Started</h2></div>
+      <p class="sub">Start verifying your files today. It's free and easy!</p>
+      <p class="sub">Verification is always $0 &middot; Individual account $15 a month &middot; Annual account $105 a year. <a href="#price">See full pricing</a></p>
       <div class="herofoot">
-        <a class="btn" href="#tour">Take the tour</a>
-        <a class="btn ghost" href="check.html">Verify a packet</a>
-      </div>
-      <ul class="badges">
-        <li>Free verification</li>
-        <li>Files stay on your device</li>
-        <li>No recipient account required</li>
-      </ul>
-    </div>
-    <div class="cast">
-      <div class="castfigs">
-        <svg class="mark mark--hero" viewBox="0 0 200 200" role="img" aria-label="A targeting reticle"><use href="#reticle"/></svg>
-      </div>
-      <div class="castlabels">
-        <span>Are these the same bytes?</span>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
-
-<section class="wrap" id="tour">
-  <div class="sec-head"><span class="sec-num">01</span><h2>Let's try a few situations.</h2></div>
-  <p class="sub">You probably recognize at least one of these.</p>
-  <p class="sub">We've put together four small examples to show you how Snapshot works. Pick whichever sounds most familiar. You can walk through what was originally sent, what came back, and what Snapshot finds.</p>
-
-  <div class="choices" id="choices"></div>
-  <p class="note" style="margin-top:4px">Go ahead. Try them.</p>
-
-  <div class="walk" id="walk">
-    <div class="walkbar">
-      <span class="who" id="walkWho"></span>
-      <button class="btn ghost small" id="restart" type="button">Choose another packet</button>
-    </div>
-    <div class="rail" id="rail"></div>
-    <div class="panel pad stepbody" id="step"></div>
-  </div>
-</section>
-
-<section class="wrap" id="three">
-  <div class="sec-head"><span class="sec-num">02</span><h2>How it works.</h2></div>
-  <p class="sub">There are three operations behind the reasoning demonstrated in this tour. They follow a natural progression: identify what changed, establish what follows, and reach a decision.</p>
-  <div class="price">
-    <div class="panel pad">
-      <p class="plantag">DIFFOPS</p>
-      <h3 style="font-size:1.2rem">What changed?</h3>
-      <p class="note" style="margin-top:12px">Compare the original packet with the one in front of you.</p>
-      <p class="note">Identify the differences. Find the affected files. See what matches, what doesn't, and what is missing.</p>
-      <p class="note">No guessing about why something changed.</p>
-    </div>
-    <div class="panel pad">
-      <p class="plantag">DERVOPS</p>
-      <h3 style="font-size:1.2rem">What follows?</h3>
-      <p class="note" style="margin-top:12px">Once a difference is identified, what follows from it?</p>
-      <p class="note">Apply an explicit set of rules to establish the consequences. Identify what can be established and what remains unresolved.</p>
-    </div>
-    <div class="panel pad ink">
-      <p class="plantag">DECIOPS</p>
-      <h3 style="font-size:1.2rem">What should be decided?</h3>
-      <p class="note" style="margin-top:12px">Once the consequences are established, a decision can be reached using an explicitly stated cost model.</p>
-      <p class="note">The reasoning and the basis for the decision remain visible.</p>
-    </div>
-  </div>
-  <div class="panel pad" style="margin-top:18px">
-    <p class="plantag" style="margin-bottom:8px">What does Snapshot itself do?</p>
-    <p class="note">The product provides the first four steps of the tour: sealing, comparison, identification, and reporting. The derivative and decisional demonstrations are additional examples of the operational framework, not features being performed on your own files.</p>
-  </div>
-</section>
-
-<section class="wrap" id="what">
-  <div class="sec-head"><span class="sec-num">03</span><h2>See what Snapshot can do.</h2></div>
-  <p class="sub">Don't take our word for it. The tour gives you sample files to test the actual comparison process.</p>
-  <p class="sub">You can also bring your own packet and see how the verifier works.</p>
-  <div class="panel pad">
-    <p class="plantag" style="margin-bottom:10px">Here's what the product provides</p>
-    <table>
-      <thead><tr><th>Capability</th><th>What you can do</th></tr></thead>
-      <tbody>
-        <tr><td>Seal</td><td>Create a reference for a collection of files</td></tr>
-        <tr><td>Verify</td><td>Check files against an existing reference</td></tr>
-        <tr><td>Detect</td><td>Identify changed, renamed, missing and additional files</td></tr>
-        <tr><td>Locate</td><td>Find a paragraph and identify its file and line</td></tr>
-        <tr><td>Identify</td><td>Examine individual SHA-256 fingerprints</td></tr>
-        <tr><td>Document</td><td>Produce a printable verification sheet</td></tr>
-        <tr><td>Scale</td><td>Use command-line sealing and page marking</td></tr>
-      </tbody>
-    </table>
-    <p class="note" style="margin-top:16px">And there's a little something extra.</p>
-    <p class="note">The verification card gives you a twelve-character reference that is easier to compare by eye. The full manifest retains the complete fingerprint.</p>
-    <p class="note">It's a simple way to make a technical reference easier for people to use.</p>
-  </div>
-</section>
-
-<section class="wrap" id="who">
-  <div class="sec-head"><span class="sec-num">04</span><h2>Think about the things you send.</h2></div>
-  <p class="sub">Consider how often important documents move between people.</p>
-  <div class="price">
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">At work</h3>
-      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
-        <li>An architect sends a drawing package to a contractor.</li>
-        <li>An engineer submits calculations for approval.</li>
-        <li>A business sends a contract for signature.</li>
-        <li>An accountant delivers financial statements for an audit.</li>
-        <li>A supplier receives a purchase order.</li>
-        <li>A company distributes its approved specifications.</li>
-      </ul>
-    </div>
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">In professional life</h3>
-      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
-        <li>An attorney files court exhibits.</li>
-        <li>A paralegal sends a discovery production.</li>
-        <li>A journalist shares documents with an editor.</li>
-        <li>A researcher distributes a dataset.</li>
-        <li>A publisher approves a final manuscript.</li>
-        <li>An organization submits a grant application.</li>
-      </ul>
-    </div>
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">In everyday life</h3>
-      <ul class="plain" style="margin-top:10px;font-size:13.5px;line-height:1.65">
-        <li>You receive paperwork when buying a home.</li>
-        <li>You send someone an important agreement.</li>
-        <li>You deliver photographs to a client.</li>
-        <li>You submit an academic paper.</li>
-        <li>You keep copies of estate planning documents.</li>
-        <li>You exchange records with an insurance company.</li>
-      </ul>
-    </div>
-  </div>
-  <p class="note" style="margin-top:18px">Different situations. Same basic question: <b>is this the same document I originally had?</b></p>
-</section>
-
-<section class="wrap" id="use">
-  <div class="sec-head"><span class="sec-num">05</span><h2>A few situations where this really matters.</h2></div>
-  <p class="sub">Six hand-offs, and the question arriving long after the file left your hands.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">The drawings you approved.</h3>
-      <p class="note" style="margin-top:10px">An architect sends a complete drawing package to a contractor.</p>
-      <p class="note">Three months later, there's a disagreement about which drawing revision was supplied.</p>
-      <p class="note">Rather than relying on everyone's recollection, the original reference can be used to check the files in question.</p>
-    </div>
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">The contract that came back.</h3>
-      <p class="note" style="margin-top:10px">You've spent weeks negotiating a commercial agreement. Everyone finally agrees on the terms.</p>
-      <p class="note">You retain a reference to the final version.</p>
-      <p class="note">When the signed copy comes back, you can check whether it matches.</p>
-    </div>
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">The documents you submitted.</h3>
-      <p class="note" style="margin-top:10px">You've sent fifteen exhibits to a court or another party.</p>
-      <p class="note">Later, someone questions whether a particular document contained a certain paragraph.</p>
-      <p class="note">You have a reference to the original files. You can check the returned packet and locate the relevant material.</p>
-    </div>
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">The purchase order.</h3>
-      <p class="note" style="margin-top:10px">A supplier receives an order and begins preparing the work.</p>
-      <p class="note">When the invoice arrives, a different version of the purchase order is being circulated.</p>
-      <p class="note">The supplier can check the document against the original reference.</p>
-    </div>
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">The photographs you delivered.</h3>
-      <p class="note" style="margin-top:10px">A photographer sends final images to a client.</p>
-      <p class="note">Months later, there's a question about whether a particular image was replaced or modified.</p>
-      <p class="note">The original reference provides a way to check.</p>
-    </div>
-    <div class="panel pad">
-      <h3 style="font-size:1.05rem">The software you downloaded.</h3>
-      <p class="note" style="margin-top:10px">A developer distributes a release package.</p>
-      <p class="note">A recipient wants to know whether the installer matches the original release.</p>
-      <p class="note">The fingerprint provides a direct comparison.</p>
-    </div>
-  </div>
-  <p class="note" style="margin-top:18px">These aren't unusual problems. They're ordinary situations where people need to know that the file they're looking at is the file they were given.</p>
-</section>
-
-<section class="wrap" id="handoffs">
-  <div class="sec-head"><span class="sec-num">06</span><h2>Here's the beauty of it.</h2></div>
-  <p class="sub">You don't need everyone to agree about what happened. You need a common reference.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
-    <div class="panel pad">
-      <p class="plantag">You seal it</p>
-      <p class="note" style="margin-top:8px">Snapshot creates a manifest containing the fingerprints of your files and the packet reference.</p>
-    </div>
-    <div class="panel pad">
-      <p class="plantag">You share it</p>
-      <p class="note" style="margin-top:8px">Send the files and their reference materials to whoever needs them.</p>
-    </div>
-    <div class="panel pad">
-      <p class="plantag">They check it</p>
-      <p class="note" style="margin-top:8px">The recipient can use the free verifier to compare the files against the reference.</p>
-    </div>
-    <div class="panel pad ink">
-      <p class="plantag">You both have an answer</p>
-      <p class="note" style="margin-top:8px">The comparison identifies whether the files match or where they differ.</p>
-    </div>
-  </div>
-  <div class="panel pad" style="margin-top:18px">
-    <p class="note">You don't need to trust their memory.</p>
-    <p class="note">They don't need to trust yours.</p>
-    <p class="note">You can independently check the same reference.</p>
-    <p class="note" style="border-top:2px solid var(--ink);margin-top:12px;padding-top:12px"><b>That's the point.</b></p>
-    <p class="note">No accounts for recipients. No software to install. No need to upload documents for hashing.</p>
-  </div>
-</section>
-
-<section class="wrap" id="price">
-  <div class="sec-head"><span class="sec-num">07</span><h2>Free to verify. Pay to seal.</h2></div>
-  <p class="sub">We think checking a document should be free, especially when someone else is asking you to prove that the file you received is the right one.</p>
-  <div class="panel pad" style="max-width:560px">
-    <p class="plantag">Verification</p>
-    <div class="pricetag">$0<span class="per">Always</span></div>
-    <ul class="plain" style="margin-top:16px">
-      <li>Check a packet against its reference.</li>
-      <li>Verify individual files.</li>
-      <li>Identify differences.</li>
-      <li>No account required.</li>
-      <li>Nothing to install.</li>
-    </ul>
-    <p class="note" style="margin-top:14px"><a href="check.html">Open the verifier</a>, or read on for sealing.</p>
-  </div>
-  <p class="note" style="margin:26px 0 0">The person receiving your files should never have to pay to verify them.</p>
-  <div class="price" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-    <div class="panel pad">
-      <p class="plantag">Individual account</p>
-      <div class="pricetag">$15<span class="per">a month</span></div>
-      <ul class="plain" style="margin-top:16px">
-        <li>Seal as many packets as you need.</li>
-        <li>Verify and locate as often as you need.</li>
-        <li>Command-line sealing and page marking.</li>
-        <li>One person, one account.</li>
-        <li>No usage counter.</li>
-      </ul>
-    </div>
-    <div class="panel pad ink">
-      <p class="plantag">Annual account</p>
-      <div class="pricetag">$105<span class="per">a year</span></div>
-      <ul class="plain" style="margin-top:16px">
-        <li>The same account and the same features.</li>
-        <li>Seven monthly payments cover twelve months.</li>
-        <li>One person. One account.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="limits">
-  <div class="sec-head"><span class="sec-num">08</span><h2>One important thing about verification.</h2></div>
-  <p class="sub">A fingerprint answers a very specific question: does this file contain exactly the same bytes as the file represented by the reference? That's what SHA-256 allows us to establish.</p>
-  <p class="sub">There are other questions, too.</p>
-  <div class="panel pad">
-    <table>
-      <thead><tr><th>Question</th><th>What the fingerprint establishes</th></tr></thead>
-      <tbody>
-        <tr><td>Integrity</td><td>Whether the files match byte-for-byte</td></tr>
-        <tr><td>Provenance</td><td>Not who created, sent or approved a file</td></tr>
-        <tr><td>Delivery</td><td>Not when or whether someone received it</td></tr>
-      </tbody>
-    </table>
-    <ul class="plain" style="padding-left:20px;display:grid;gap:9px;margin:16px 0 0">
-      <li>A matching fingerprint establishes byte identity.</li>
-      <li>It doesn't independently establish authorship, authorization, delivery or factual accuracy.</li>
-      <li>That's an important distinction. We want you to know exactly what you're getting.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="wrap" id="close">
-  <div class="close">
-    <div>
-      <h2>Your files have a memory now.</h2>
-      <p class="sub" style="margin:14px 0">Think about all the things you've sent, signed, submitted, approved and received.</p>
-      <p class="sub">Wouldn't it be nice to know that when you look at one of those files again, you can check whether it's the same one?</p>
-      <p class="sub">That's Snapshot.</p>
-      <p class="sub" style="margin-bottom:16px">Have a look. Try it yourself.</p>
-      <div class="herofoot" style="margin-top:0">
         <a class="btn" href="check.html">Verify a packet</a>
-        <a class="btn ghost" href="#tour">Take the tour again</a>
+        <a class="btn ghost" href="#tour">Take the tour first</a>
       </div>
-    </div>
-    <div class="closefigs">
-      <svg class="mark mark--small" viewBox="0 0 200 200" role="img" aria-label="A targeting reticle"><use href="#reticle"/></svg>
-    </div>
-  </div>
-</section>
+    </section>
 
-</main>
+    <section class="wrap" id="close">
+      <div class="close">
+        <div>
+          <h2>Ready to ensure document integrity?</h2>
+          <p class="sub">Take the tour to see how Snapshot works and start verifying your files today!</p>
+          <div class="herofoot">
+            <a class="btn" href="#tour">Take the tour</a>
+            <a class="btn ghost" href="check.html">Verify a packet</a>
+          </div>
+        </div>
+        <div class="closefigs">
+          <svg class="mark mark--small" viewBox="0 0 200 200" role="img" aria-label="A targeting reticle"><use href="#reticle"/></svg>
+        </div>
+      </div>
+    </section>
 
-<section id="sheetprint" style="display:none"></section>
-<section id="cardprint" style="display:none"></section>
+  </main>
 
-<footer>
-  <div class="wrap">
-    <span class="brandline">Snapshot</span>
-    <p>Independent document integrity verification.</p>
-    <p>SHA-256 fingerprinting · Browser-based hashing · Verifiable references</p>
-    <p>Your documents are hashed locally. No document upload is required for hashing.</p>
-  </div>
-</footer>
+  <div id="sheetprint"></div>
+  <div id="cardprint"></div>
 
-<script id="engine">
-/* The engine. No page is touched at load, so this block also runs under Node for checking. */
-const SnapshotEngine = (() => {
-  "use strict";
+  <!-- Tour packet data (fresh examples). The rule set and cost model are in the page. -->
+  <script src="packets.js"></script>
 
-  const MARK = "%%snapshot v1";
-  const dec = new TextDecoder("utf-8", { fatal: true });
-  const enc = (s) => new TextEncoder().encode(s);
-  const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-  const sha256 = async (buf) => "sha256:" + hex(await crypto.subtle.digest("SHA-256", buf));
-  const short = (h) => String(h).slice(0, 17) + "\u2026";
-  const prefix = (packet) => packet.replace(/^sha256:/, "").slice(0, 12);
-  const codeOf = (hash) => prefix(hash).toUpperCase().replace(/(.{4})(?=.)/g, "$1-");
-  const byPath = (a, b) => (a.path < b.path ? -1 : 1);
-  const flatten = (files) => JSON.stringify([...files].sort(byPath).map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 })));
+  <script id="engine">
+    /* The engine. No page is touched at load, so this block also runs under Node for checking. */
+    const SnapshotEngine = (() => {
+      "use strict";
 
-  // The marker is the last line, and only that line - the same rule the command line tool uses.
-  const splitMarker = (bytes) => {
-    const tail = bytes.subarray(Math.max(0, bytes.length - 200));
-    const text = Array.from(tail).map((b) => String.fromCharCode(b)).join("");
-    const at = text.lastIndexOf("\n" + MARK + " ");
-    if (at === -1) return { content: bytes, marker: null };
-    const line = text.slice(at + 1);
-    if (!line.endsWith("\n") || line.indexOf("\n") !== line.length - 1) return { content: bytes, marker: null };
-    const parts = line.trim().split(/\s+/);
-    if (parts.length !== 4) return { content: bytes, marker: null };
-    return { content: bytes.subarray(0, bytes.length - text.length + at), marker: { packet: parts[2], sha256: parts[3] } };
-  };
+      const MARK = "%%snapshot v1";
+      const dec = new TextDecoder("utf-8", { fatal: true });
+      const enc = (s) => new TextEncoder().encode(s);
+      const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      const sha256 = async (buf) => "sha256:" + hex(await crypto.subtle.digest("SHA-256", buf));
+      const short = (h) => String(h).slice(0, 17) + "\u2026";
+      const prefix = (packet) => packet.replace(/^sha256:/, "").slice(0, 12);
+      const codeOf = (hash) => prefix(hash).toUpperCase().replace(/(.{4})(?=.)/g, "$1-");
+      const byPath = (a, b) => (a.path < b.path ? -1 : 1);
+      const flatten = (files) => JSON.stringify([...files].sort(byPath).map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 })));
 
-  const segmentsOf = (file, content) => {
-    let text;
-    try { text = dec.decode(content); } catch { return []; }
-    const out = [];
-    let block = [], first = 0;
-    const flush = () => {
-      if (!block.length) return;
-      out.push({ path: file, line: first, text: block.join("\n") });
-      block = [];
-    };
-    text.split("\n").forEach((raw, i) => {
-      const line = raw.replace(/\r$/, "");
-      if (!line.trim()) return flush();
-      if (!block.length) first = i + 1;
-      block.push(line);
-    });
-    flush();
-    return out;
-  };
+      // The marker is the last line, and only that line - the same rule the command line tool uses.
+      const splitMarker = (bytes) => {
+        const tail = bytes.subarray(Math.max(0, bytes.length - 200));
+        const text = Array.from(tail).map((b) => String.fromCharCode(b)).join("");
+        const at = text.lastIndexOf("\n" + MARK + " ");
+        if (at === -1) return { content: bytes, marker: null };
+        const line = text.slice(at + 1);
+        if (!line.endsWith("\n") || line.indexOf("\n") !== line.length - 1) return { content: bytes, marker: null };
+        const parts = line.trim().split(/\s+/);
+        if (parts.length !== 4) return { content: bytes, marker: null };
+        return { content: bytes.subarray(0, bytes.length - text.length + at), marker: { packet: parts[2], sha256: parts[3] } };
+      };
 
-  const seal = async (docs) => {
-    const list = [];
-    for (const d of [...docs].sort(byPath)) {
-      const content = enc(d.text);
-      list.push({ path: d.path, bytes: content.byteLength, sha256: await sha256(content), content, text: d.text });
-    }
-    const packet = {
-      format: "packet/1",
-      taken_at: new Date().toISOString(),
-      packet: await sha256(enc(flatten(list))),
-      files: list.map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 })),
-    };
-    packet.id = prefix(packet.packet);
-    packet.count = list.length;
-    packet.bytes = list.reduce((s, f) => s + f.bytes, 0);
-    return { packet, list };
-  };
+      const segmentsOf = (file, content) => {
+        let text;
+        try { text = dec.decode(content); } catch { return []; }
+        const out = [];
+        let block = [], first = 0;
+        const flush = () => {
+          if (!block.length) return;
+          out.push({ path: file, line: first, text: block.join("\n") });
+          block = [];
+        };
+        text.split("\n").forEach((raw, i) => {
+          const line = raw.replace(/\r$/, "");
+          if (!line.trim()) return flush();
+          if (!block.length) first = i + 1;
+          block.push(line);
+        });
+        flush();
+        return out;
+      };
 
-  // What the command line does when it marks pages: the seal line goes on the end of the file,
-  // and it is the file's own fingerprint, so a later reader can tie paper back to a packet.
-  // The line sits on its own, after the content: the newline before it is the separator and is
-  // not part of the file, which is why the content keeps its own trailing newline.
-  const marked = (f, packet) =>
-    (f.text.endsWith("\n") ? f.text : f.text + "\n") + `\n${MARK} ${packet.id} ${f.sha256}\n`;
+      const seal = async (docs) => {
+        const list = [];
+        for (const d of [...docs].sort(byPath)) {
+          const content = enc(d.text);
+          list.push({ path: d.path, bytes: content.byteLength, sha256: await sha256(content), content, text: d.text });
+        }
+        const packet = {
+          format: "packet/1",
+          taken_at: new Date().toISOString(),
+          packet: await sha256(enc(flatten(list))),
+          files: list.map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 })),
+        };
+        packet.id = prefix(packet.packet);
+        packet.count = list.length;
+        packet.bytes = list.reduce((s, f) => s + f.bytes, 0);
+        return { packet, list };
+      };
 
-  // How the folder comes back. Everything here is a real change to real bytes.
-  const arrive = (set, spec) => {
-    const sealLine = new Map(set.list.map((f) => [f.path, marked(f, set.packet)]));
-    const out = [];
-    for (const f of set.list) {
-      if (spec.drop === f.path) continue;
-      if (spec.replace && spec.replace.path === f.path) {
-        out.push({ path: f.path, text: sealLine.get(spec.replace.with) });
-        continue;
-      }
-      if (spec.edit && spec.edit.path === f.path) {
-        out.push({ path: f.path, text: sealLine.get(f.path).replace(spec.edit.from, spec.edit.to) });
-        continue;
-      }
-      out.push({ path: f.path, text: sealLine.get(f.path) });
-    }
-    if (spec.rename) out.push({ path: spec.rename.to, text: sealLine.get(spec.rename.from) });
-    return out.sort(byPath);
-  };
+      // What the command line does when it marks pages: the seal line goes on the end of the file,
+      // and it is the file's own fingerprint, so a later reader can tie paper back to a packet.
+      const marked = (f, packet) =>
+        (f.text.endsWith("\n") ? f.text : f.text + "\n") + `\n${MARK} ${packet.id} ${f.sha256}\n`;
 
-  const read = async (arrival) => {
-    const out = [];
-    for (const a of arrival) {
-      const { content, marker } = splitMarker(enc(a.text));
-      out.push({ path: a.path, bytes: content.byteLength, sha256: await sha256(content), marker, content });
-    }
-    return out.sort(byPath);
-  };
+      // How a folder comes back, when a packet describes the change instead of shipping the bytes.
+      const arrive = (set, spec) => {
+        const sealLine = new Map(set.list.map((f) => [f.path, marked(f, set.packet)]));
+        const out = [];
+        for (const f of set.list) {
+          if (spec.drop === f.path) continue;
+          if (spec.replace && spec.replace.path === f.path) {
+            out.push({ path: f.path, text: sealLine.get(spec.replace.with) });
+            continue;
+          }
+          if (spec.edit && spec.edit.path === f.path) {
+            out.push({ path: f.path, text: sealLine.get(f.path).replace(spec.edit.from, spec.edit.to) });
+            continue;
+          }
+          out.push({ path: f.path, text: sealLine.get(f.path) });
+        }
+        if (spec.rename) out.push({ path: spec.rename.to, text: sealLine.get(spec.rename.from) });
+        return out.sort(byPath);
+      };
 
-  const compare = (packet, files) => {
-    const inPacket = new Map(packet.files.map((f) => [f.path, f]));
-    const byDigest = new Map();
-    for (const f of packet.files) byDigest.set(f.sha256, [...(byDigest.get(f.sha256) || []), f.path]);
+      const read = async (arrival) => {
+        const out = [];
+        for (const a of arrival) {
+          const { content, marker } = splitMarker(enc(a.text));
+          out.push({ path: a.path, bytes: content.byteLength, sha256: await sha256(content), marker, content });
+        }
+        return out.sort(byPath);
+      };
 
-    const matches = [], swapped = [], edited = [], differs = [], missing = [], extra = [];
-    const here = new Set(files.map((f) => f.path));
+      const compare = (packet, files) => {
+        const inPacket = new Map(packet.files.map((f) => [f.path, f]));
+        const byDigest = new Map();
+        for (const f of packet.files) byDigest.set(f.sha256, [...(byDigest.get(f.sha256) || []), f.path]);
 
-    for (const [rel, want] of inPacket) {
-      if (!here.has(rel)) { missing.push(rel); continue; }
-      const got = files.find((f) => f.path === rel);
-      if (got.sha256 === want.sha256 && got.bytes === want.bytes) { matches.push(rel); continue; }
-      const claimed = got.marker && got.marker.sha256;
-      if (claimed && claimed === got.sha256 && byDigest.has(claimed)) {
-        swapped.push({ path: rel, belongs_to: byDigest.get(claimed).filter((p) => p !== rel) });
-        continue;
-      }
-      if (claimed && claimed !== got.sha256 && byDigest.has(claimed)) { edited.push({ path: rel, was: claimed, now: got.sha256 }); continue; }
-      differs.push({ path: rel, in_packet: want.sha256, here: got.sha256 });
-    }
-    for (const f of files) {
-      if (inPacket.has(f.path)) continue;
-      const claimed = f.marker && f.marker.sha256;
-      extra.push({ path: f.path, is: claimed && byDigest.get(claimed) ? byDigest.get(claimed)[0] : null });
-    }
+        const matches = [], swapped = [], edited = [], differs = [], missing = [], extra = [];
+        const here = new Set(files.map((f) => f.path));
 
-    const same = !swapped.length && !edited.length && !differs.length && !missing.length && !extra.length;
-    const verdict = same
-      ? `byte for byte \u00b7 ${matches.length} file${matches.length === 1 ? "" : "s"}, no others`
-      : `not byte for byte \u00b7 ${matches.length} in \u00b7 ${swapped.length} swapped \u00b7 ${edited.length} edited \u00b7 ${differs.length} differ \u00b7 ${missing.length} missing \u00b7 ${extra.length} extra`;
+        for (const [rel, want] of inPacket) {
+          if (!here.has(rel)) { missing.push(rel); continue; }
+          const got = files.find((f) => f.path === rel);
+          if (got.sha256 === want.sha256 && got.bytes === want.bytes) { matches.push(rel); continue; }
+          const claimed = got.marker && got.marker.sha256;
+          if (claimed && claimed === got.sha256 && byDigest.has(claimed)) {
+            swapped.push({ path: rel, belongs_to: byDigest.get(claimed).filter((p) => p !== rel) });
+            continue;
+          }
+          if (claimed && claimed !== got.sha256 && byDigest.has(claimed)) { edited.push({ path: rel, was: claimed, now: got.sha256 }); continue; }
+          differs.push({ path: rel, in_packet: want.sha256, here: got.sha256 });
+        }
+        for (const f of files) {
+          if (inPacket.has(f.path)) continue;
+          const claimed = f.marker && f.marker.sha256;
+          extra.push({ path: f.path, is: claimed && byDigest.get(claimed) ? byDigest.get(claimed)[0] : null });
+        }
 
-    const lines = [];
-    for (const s of swapped) lines.push(`swapped  ${s.path}  carries the page for ${s.belongs_to.join(", ")}`);
-    for (const e of edited) lines.push(`edited   ${e.path}  the seal says ${short(e.was)}, the file here is ${short(e.now)}`);
-    for (const d of differs) lines.push(`differs  ${d.path}\n         in the packet ${short(d.in_packet)}\n         here          ${short(d.here)}`);
-    for (const p of missing) lines.push(`missing  ${p}`);
-    for (const p of extra) lines.push(`extra    ${p.path}${p.is ? `  carries the page for ${p.is}` : ""}`);
+        const same = !swapped.length && !edited.length && !differs.length && !missing.length && !extra.length;
+        const verdict = same
+          ? `byte for byte \u00b7 ${matches.length} file${matches.length === 1 ? "" : "s"}, no others`
+          : `not byte for byte \u00b7 ${matches.length} in \u00b7 ${swapped.length} swapped \u00b7 ${edited.length} edited \u00b7 ${differs.length} differ \u00b7 ${missing.length} missing \u00b7 ${extra.length} extra`;
 
-    return { same, matches, swapped, edited, differs, missing, extra, verdict, lines };
-  };
+        const lines = [];
+        for (const s of swapped) lines.push(`swapped  ${s.path}  carries the page for ${s.belongs_to.join(", ")}`);
+        for (const e of edited) lines.push(`edited   ${e.path}  the seal says ${short(e.was)}, the file here is ${short(e.now)}`);
+        for (const d of differs) lines.push(`differs  ${d.path}\n         in the packet ${short(d.in_packet)}\n         here          ${short(d.here)}`);
+        for (const p of missing) lines.push(`missing  ${p}`);
+        for (const p of extra) lines.push(`extra    ${p.path}${p.is ? `  carries the page for ${p.is}` : ""}`);
 
-  const find = async (files, quote) => {
-    const pool = [];
-    for (const f of files)
-      for (const seg of segmentsOf(f.path, f.content)) pool.push({ ...seg, sha256: await sha256(enc(seg.text)) });
-    const tries = [];
-    for (const [i, w] of [quote, quote.replace(/\n$/, "")].entries())
-      tries.push({ sha256: await sha256(enc(w)), how: i === 0 ? "as given" : "without its trailing newline" });
-    for (const t of tries) {
-      const hits = pool.filter((s) => s.sha256 === t.sha256);
-      if (hits.length) return { found: true, hits, how: t.how };
-    }
-    return { found: false, hits: [], how: null };
-  };
+        return { same, matches, swapped, edited, differs, missing, extra, verdict, lines };
+      };
 
-  const paragraphIn = (files, needle) => {
-    for (const f of files) for (const seg of segmentsOf(f.path, f.content || enc(f.text))) if (seg.text.includes(needle)) return seg;
-    return null;
-  };
+      const find = async (files, quote) => {
+        const pool = [];
+        for (const f of files)
+          for (const seg of segmentsOf(f.path, f.content)) pool.push({ ...seg, sha256: await sha256(enc(seg.text)) });
+        const tries = [];
+        for (const [i, w] of [quote, quote.replace(/\n$/, "")].entries())
+          tries.push({ sha256: await sha256(enc(w)), how: i === 0 ? "as given" : "without its trailing newline" });
+        for (const t of tries) {
+          const hits = pool.filter((s) => s.sha256 === t.sha256);
+          if (hits.length) return { found: true, hits, how: t.how };
+        }
+        return { found: false, hits: [], how: null };
+      };
 
-  const cardLine = (p) => ["snapshot/card/1", codeOf(p.packet), `${p.count} file${p.count === 1 ? "" : "s"} \u00b7 ${p.bytes} bytes`, p.packet].join(" | ");
+      const paragraphIn = (files, needle) => {
+        for (const f of files) for (const seg of segmentsOf(f.path, f.content || enc(f.text))) if (seg.text.includes(needle)) return seg;
+        return null;
+      };
 
-  const parseCard = (raw) => {
-    const s = String(raw);
-    const hash = (s.match(/([0-9a-fA-F]{64})/) || [])[1];
-    const compact = s.toUpperCase().replace(/[^0-9A-F]/g, "");
-    return {
-      hash: hash ? hash.toLowerCase() : null,
-      code: (hash ? hash.slice(0, 12) : compact.slice(0, 12)).toUpperCase(),
-    };
-  };
+      const cardLine = (p) => ["snapshot/card/1", codeOf(p.packet), `${p.count} file${p.count === 1 ? "" : "s"} \u00b7 ${p.bytes} bytes`, p.packet].join(" | ");
 
-  // The text of a sealed or arrived file, with any seal line taken off the end.
-  const textOf = (f) => {
-    if (typeof f.text === "string") return f.text;
-    try { return dec.decode(splitMarker(f.content).content); } catch { return ""; }
-  };
+      const parseCard = (raw) => {
+        const s = String(raw);
+        const hash = (s.match(/([0-9a-fA-F]{64})/) || [])[1];
+        const compact = s.toUpperCase().replace(/[^0-9A-F]/g, "");
+        return {
+          hash: hash ? hash.toLowerCase() : null,
+          code: (hash ? hash.slice(0, 12) : compact.slice(0, 12)).toUpperCase(),
+        };
+      };
 
-  // DERVOPS. The rule set is an input: each rule has an id, a scope, a test for whether the delta
-  // reaches it, and the consequences it produces when it does. Nothing is returned that a rule did
-  // not reach, and the rules that did not reach it come back by name, so the stopping point is visible.
-  const derive = (delta, facts, rules, gaps) => {
-    const fired = [], quiet = [], open = [];
-    for (const r of rules) {
-      if (!r.when(delta, facts)) { quiet.push({ id: r.id, scope: r.scope }); continue; }
-      fired.push({ id: r.id, scope: r.scope, items: r.makes(delta, facts) });
-    }
-    for (const g of gaps) {
-      const why = g.why(delta, facts);
-      if (why) open.push({ id: g.id, scope: g.scope, why });
-    }
-    const nodes = fired.reduce((n, f) => n + f.items.length, 0);
-    const s = (n) => (n === 1 ? "" : "s");
-    return {
-      fired, quiet, open, nodes,
-      stopped: nodes
-        ? `${fired.length} rule${s(fired.length)} reached the delta and produced ${nodes} consequence${s(nodes)}; ${quiet.length} rule${s(quiet.length)} did not reach it and stopped there; ${open.length} input${s(open.length)} could not be determined from the packet.`
-        : `No rule reached the delta, so propagation stopped at the first test: an empty consequence set, and ${open.length} input${s(open.length)} still undetermined.`,
-    };
-  };
+      // The text of a sealed or arrived file, with any seal line taken off the end.
+      const textOf = (f) => {
+        if (typeof f.text === "string") return f.text;
+        try { return dec.decode(splitMarker(f.content).content); } catch { return ""; }
+      };
 
-  // DECIOPS. The cost model is an input with an identity, applied in a fixed order: reversibility
-  // class, then lead time, then the path id, so a tie never depends on the order the paths were written.
-  const select = (paths, model) => {
-    const rank = (p) => [p.reversible ? 0 : 1, p.lead, p.id];
-    const order = [...paths].sort((a, b) => {
-      const A = rank(a), B = rank(b);
-      return A[0] - B[0] || A[1] - B[1] || (A[2] < B[2] ? -1 : A[2] > B[2] ? 1 : 0);
-    });
-    return { order, chosen: order[0] || null, model };
-  };
+      // DERVOPS. The rule set is an input: each rule has an id, a scope, a test for whether the delta
+      // reaches it, and the consequences it produces when it does. Nothing is returned that a rule did
+      // not reach, and the rules that did not reach it come back by name, so the stopping point is visible.
+      const derive = (delta, facts, rules, gaps) => {
+        const fired = [], quiet = [], open = [];
+        for (const r of rules) {
+          if (!r.when(delta, facts)) { quiet.push({ id: r.id, scope: r.scope }); continue; }
+          fired.push({ id: r.id, scope: r.scope, items: r.makes(delta, facts) });
+        }
+        for (const g of gaps) {
+          const why = g.why(delta, facts);
+          if (why) open.push({ id: g.id, scope: g.scope, why });
+        }
+        const nodes = fired.reduce((n, f) => n + f.items.length, 0);
+        const s = (n) => (n === 1 ? "" : "s");
+        return {
+          fired, quiet, open, nodes,
+          stopped: nodes
+            ? `${fired.length} rule${s(fired.length)} reached the delta and produced ${nodes} consequence${s(nodes)}; ${quiet.length} rule${s(quiet.length)} did not reach it and stopped there; ${open.length} input${s(open.length)} could not be determined from the packet.`
+            : `No rule reached the delta, so propagation stopped at the first test: an empty consequence set, and ${open.length} input${s(open.length)} still undetermined.`,
+        };
+      };
 
-  return { MARK, enc, sha256, short, prefix, codeOf, splitMarker, segmentsOf, seal, arrive, read, compare, find, paragraphIn, cardLine, parseCard, textOf, derive, select };
-})();
-if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngine;
-</script>
+      // DECIOPS. The cost model is an input with an identity, applied in a fixed order: reversibility
+      // class, then lead time, then the path id, so a tie never depends on the order the paths were written.
+      const select = (paths, model) => {
+        const rank = (p) => [p.reversible ? 0 : 1, p.lead, p.id];
+        const order = [...paths].sort((a, b) => {
+          const A = rank(a), B = rank(b);
+          return A[0] - B[0] || A[1] - B[1] || (A[2] < B[2] ? -1 : A[2] > B[2] ? 1 : 0);
+        });
+        return { order, chosen: order[0] || null, model };
+      };
 
-<script id="tourScript">
-(() => {
-  "use strict";
-  const E = SnapshotEngine;
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const doc = (...lines) => lines.join("\n") + "\n";
+      return { MARK, enc, sha256, short, prefix, codeOf, splitMarker, segmentsOf, seal, arrive, read, compare, find, paragraphIn, cardLine, parseCard, textOf, derive, select };
+    })();
+    if (typeof globalThis !== "undefined") globalThis.SnapshotEngine = SnapshotEngine;
+  </script>
 
-  // ---------- the documents, as they were sealed ----------
-  const AGREEMENT = [
-    { path: "covering-note.txt", text: doc(
-      "CARTWRIGHT & SOLE - DOCUMENT PACKET",
-      "Supply agreement, schedule and delivery record",
-      "",
-      "This note travels with the packet. Read it once and you will not need",
-      "anyone to explain the rest.",
-      "",
-      "Every file here was sealed before it left us. The seal is a fingerprint",
-      "of the exact bytes of each file, and of the list as a whole. It is",
-      "written into packet.json, which travels with the packet, and the first",
-      "twelve characters of it are printed on the card that comes with it.",
-      "",
-      "What that gives you: on any later day, you put this folder and",
-      "packet.json in front of Snapshot and it tells you, file by file,",
-      "whether you are holding what was sealed. You do not need our agreement",
-      "to run it. You do not need an account, a connection, or us.",
-      "",
-      "What it does not give you: any statement about whether the agreement is",
-      "a good one, whether it was signed freely, or who wrote it. It compares",
-      "bytes. That is the one question it answers, and it answers it exactly.",
-      "",
-      "If a page ever differs, do this in order:",
-      "  1. Look at the sheet. It lists every file and its fingerprint.",
-      "  2. Type the twelve characters from the card, if a card came with it.",
-      "  3. Send the comparison back. It names the file. Argue about the file.",
-      ""
-    ) },
-    { path: "supply-agreement.txt", text: doc(
-      "SUPPLY AGREEMENT",
-      "",
-      "Between:    Halden Works Ltd (the Supplier)",
-      "And:        Meridian Foods plc (the Buyer)",
-      "Dated:      14 November",
-      "Reference:  HW/MF/2026-114",
-      "",
-      "1. Scope",
-      "   The Supplier supplies the goods listed in Schedule A in the",
-      "   quantities and at the prices stated there.",
-      "",
-      "2. Term",
-      "   Two years from the date of signature, renewing for further periods",
-      "   of twelve months unless either party gives ninety days' notice.",
-      "",
-      "3. Delivery",
-      "   Each delivery is recorded in a delivery record signed by the Buyer's",
-      "   receiving officer, and that record forms part of this agreement.",
-      "",
-      "4. Specification",
-      "   Goods are supplied to the specification current at the date of the",
-      "   order. A change of specification requires written agreement.",
-      "",
-      "5. Price",
-      "   Prices are those in Schedule A. They are fixed for the first twelve",
-      "   months and reviewed annually after that.",
-      "",
-      "6. Invoicing",
-      "   The Supplier invoices on dispatch. Each invoice states the order",
-      "   reference and the delivery record it relates to.",
-      "",
-      "7. Payment",
-      "   The Buyer shall pay each undisputed invoice within thirty (30) days of receipt.",
-      "",
-      "8. Late payment",
-      "   Interest on an undisputed invoice paid late accrues at 4% above the",
-      "   base rate, from the due date until payment.",
-      "",
-      "9. Quality",
-      "   The Buyer may reject goods that do not meet the specification, and",
-      "   shall notify the Supplier within five working days of delivery.",
-      "",
-      "10. Liability",
-      "    Each party's liability under this agreement is limited to the value",
-      "    of the goods supplied in the twelve months before the event giving",
-      "    rise to the claim.",
-      "",
-      "11. Notices",
-      "    Notices are given in writing to the addresses on the signature page.",
-      "",
-      "12. Entire agreement",
-      "    This agreement and its schedules are the whole agreement between",
-      "    the parties on this subject.",
-      ""
-    ) },
-    { path: "schedule-a-prices.txt", text: doc(
-      "SCHEDULE A - GOODS AND PRICES",
-      "Reference HW/MF/2026-114",
-      "",
-      "Item    Description                       Unit     Price",
-      "A-100   Cold-pressed rapeseed oil, 20L    drum    148.00",
-      "A-210   Sunflower oil, 20L                drum    132.50",
-      "A-330   Olive oil, blended, 20L           drum    196.00",
-      "A-410   Packaging, food grade, 1000       case     64.00",
-      "",
-      "Prices are per unit, exclusive of tax, and fixed for twelve months",
-      "from the date of signature. Delivery is included within the mainland",
-      "zone.",
-      ""
-    ) },
-    { path: "delivery-record.txt", text: doc(
-      "DELIVERY RECORD",
-      "Order:       HW/MF/2026-114-01",
-      "Delivered:   Wednesday, 09:40",
-      "Received by: R. Okonjo, receiving officer",
-      "",
-      "  A-100   12 drums   seals intact",
-      "  A-210    8 drums   seals intact",
-      "  A-410    4 cases   one case crushed, replaced on the day",
-      "",
-      "Note: the crushed case was replaced from stock, and the replacement is",
-      "recorded here rather than on a separate note, so the count above is the",
-      "count delivered.",
-      ""
-    ) },
-  ];
+  <script id="tourScript">
+    (() => {
+      "use strict";
+      const E = SnapshotEngine;
+      const $ = (id) => document.getElementById(id);
+      const paragraphIn = E.paragraphIn;
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  const EXHIBITS = [
-    { path: "bundle-index.txt", text: doc(
-      "BUNDLE INDEX",
-      "Unit 4, Brantwood Estate",
-      "Prepared for the parties' review, and sealed with this index",
-      "",
-      "  1  exhibit-1-valuation.txt      independent valuation",
-      "  2  exhibit-2-photographs.txt    photographic schedule",
-      "  3  exhibit-3-invoices.txt       purchase invoices",
-      "",
-      "The index is part of the bundle. A bundle that arrives with an index and",
-      "without one of the three is not a shorter bundle; it is a bundle with a",
-      "gap in it, and the seal names the gap.",
-      "",
-      "Each exhibit carries a seal line as its last line. If a page is printed",
-      "and passed on, that line is what ties the paper back to the file it came",
-      "from. A page without its line cannot be tied back.",
-      ""
-    ) },
-    { path: "exhibit-1-valuation.txt", text: doc(
-      "EXHIBIT 1 - INDEPENDENT VALUATION",
-      "Unit 4, Brantwood Estate",
-      "",
-      "Basis of valuation",
-      "",
-      "  Plant and machinery, and stock, valued on a replacement-cost basis as",
-      "  at the date of inspection. The valuer attended on site and inspected",
-      "  each item listed below.",
-      "",
-      "Findings",
-      "",
-      "  Line 2 press, 2019, serviceable            42,000",
-      "  Chiller unit, 2021, serviceable            18,500",
-      "  Pallet racking, 14 bays                     6,200",
-      "  Stock, raw material, 22 tonnes             11,400",
-      "  Stock, finished goods                       7,900",
-      "",
-      "Total valuation: 86,000",
-      "",
-      "Qualifications",
-      "",
-      "  The valuer did not test the plant in operation. Values assume the",
-      "  items remain on site and in the condition inspected.",
-      ""
-    ) },
-    { path: "exhibit-2-photographs.txt", text: doc(
-      "EXHIBIT 2 - PHOTOGRAPHIC SCHEDULE",
-      "Unit 4, Brantwood Estate",
-      "",
-      "Frames",
-      "",
-      "  Frame 01-04   press, front and side, with serial plate",
-      "  Frame 05-07   chiller, condenser and control panel",
-      "  Frame 08-12   racking, bays 1 to 14",
-      "  Frame 13-18   raw material stock, palletised",
-      "  Frame 19-24   finished goods, despatch bay",
-      "",
-      "Note",
-      "",
-      "  Frames 13-18 show stock under sheeting. The valuer's count of 22",
-      "  tonnes was taken from the weighbridge tickets, not from the frames.",
-      ""
-    ) },
-    { path: "exhibit-3-invoices.txt", text: doc(
-      "EXHIBIT 3 - PURCHASE INVOICES",
-      "Unit 4, Brantwood Estate",
-      "",
-      "  Date      Supplier             Reference     Amount",
-      "  12 Jan    Brantwood Plant      BP-4471        3,900",
-      "  03 Feb    Brantwood Plant      BP-4502        2,150",
-      "  19 Feb    Kestrel Services     KS-1180        1,475",
-      "  28 Mar    Brantwood Plant      BP-4559        4,300",
-      "  11 Apr    Northgate Stock      NS-0921        6,820",
-      "  02 May    Kestrel Services     KS-1244          980",
-      "  17 Jun    Brantwood Plant      BP-4613        2,760",
-      "  30 Jul    Northgate Stock      NS-1008        5,110",
-      "  14 Aug    Kestrel Services     KS-1301        1,240",
-      "  09 Sep    Brantwood Plant      BP-4690        3,380",
-      "  21 Oct    Northgate Stock      NS-1077        4,955",
-      "",
-      "Total purchase invoices: 36,070",
-      "",
-      "The invoices themselves are the exhibit. This schedule is the index to",
-      "them, and the figure the valuation relies on for stock cost.",
-      ""
-    ) },
-  ];
+      // ---------- the facts the rule sets read, taken from the two folders ----------
+      const factsOf = (before, after) => ({
+        sealed: before.map((f) => f.path),
+        here: after.map((f) => f.path),
+      });
 
-  // ---------- the four packets ----------
-  const PACKETS = {
-    intact: {
-      tag: "A",
-      title: "Everything is exactly as it was.",
-      blurb: "You sent four files on Friday. Someone sends them back on Monday. Same files. Same contents. Nothing changed. It's nice to know for certain.",
-      files: AGREEMENT,
-      arrive: {},
-      arrived: "Nothing changed on the way. Same four files, same names, same bytes, same seal line on each one.",
-      meaning: "This is the ordinary case, and it is most of them. Four files matched, one by one, and the answer is short enough to quote in a message.",
-      probes: [
-        { label: "Quote the payment clause", needle: "thirty (30) days", where: "it should be in supply-agreement.txt" }
-      ],
-      empty: null,
-    },
-    edited: {
-      tag: "B",
-      title: "Something changed.",
-      blurb: "You sent an agreement with payment due in thirty days. The agreement comes back saying ninety days. The filename is exactly the same. Would you notice? Snapshot does.",
-      files: AGREEMENT,
-      arrive: { edit: { path: "supply-agreement.txt", from: "thirty (30) days", to: "ninety (90) days" } },
-      arrived: "Two words changed between the seal and the folder you are holding: thirty (30) became ninety (90) in supply-agreement.txt. The seal line at the end of that file was left where it was.",
-      meaning: "One file is not what was sealed. It is not missing and it was not renamed: it is the same name holding different words, which is the case that no amount of looking at the file alone can settle. Note that the packet itself is the same packet as packet A. The seal did not change, and it should not have. What changed is the folder.",
-      probes: [
-        { label: "Quote the clause as you remember it", needle: "thirty (30) days", from: "sealed", where: "the words that were sealed, and are not in this folder" },
-        { label: "Quote the clause as it now reads", needle: "ninety (90) days", where: "the words that are in this folder" }
-      ],
-      empty: "thirty (30) days",
-    },
-    renamed: {
-      tag: "C",
-      title: "Where did that file go?",
-      blurb: "You sent four exhibits. When the packet comes back, one has a different name. Maybe nothing happened to the contents. Maybe something did. Let's check.",
-      files: EXHIBITS,
-      arrive: { drop: "exhibit-3-invoices.txt", rename: { from: "exhibit-3-invoices.txt", to: "exhibit-3-invoices (1).txt" } },
-      arrived: "The last exhibit came back under a different name. Same bytes, same seal line, a name that was never in the bundle.",
-      meaning: "The invoice schedule did not vanish, it was renamed - and the check can say that, because the page it carries still names the file it belongs to. A folder that looks one file short is a folder with a copy in it.",
-      probes: [
-        { label: "Find the invoice total", needle: "Total purchase invoices: 36,070", where: "it should be in exhibit-3-invoices.txt" }
-      ],
-      empty: null,
-    },
-    swapped: {
-      tag: "D",
-      title: "These aren't in the right places.",
-      blurb: "You sent four exhibits. Two come back swapped. All the files are there, but something isn't right. Snapshot helps you identify what happened.",
-      files: EXHIBITS,
-      arrive: { replace: { path: "exhibit-2-photographs.txt", with: "exhibit-1-valuation.txt" } },
-      arrived: "The photographs exhibit came back holding the valuation's pages. The seal line at the end of it is the valuation's seal line, not its own.",
-      meaning: "Two files now exist where one did, and one exhibit's pages are in the wrong cover. The check names the file that moved and the file it belongs to, without anyone having to remember what the bundle looked like.",
-      probes: [
-        { label: "Find the valuation total", needle: "Total valuation: 86,000", where: "it should appear once, in the valuation" },
-        { label: "Find the photographs note", needle: "Frames 13-18 show stock under sheeting", from: "sealed", where: "the paragraph that should be in the photographs exhibit" }
-      ],
-      empty: "Frames 13-18 show stock under sheeting",
-    },
-  };
+      const changed = (d) => d.differs.length + d.edited.length > 0;
+      const moved = (d) => d.missing.length + d.extra.length + d.swapped.length > 0;
+      const editedPaths = (d) => [...d.edited.map((x) => x.path), ...d.differs.map((x) => x.path)];
 
-  const ORDER = ["intact", "edited", "renamed", "swapped"];
-  const STEPS = ["Sealed", "Arrived", "Compared", "Located", "Derived", "Decided", "Sheet", "Card"];
-  const FAMILY = { intact: "agreement", edited: "agreement", renamed: "exhibits", swapped: "exhibits" };
+      // ---------- DERVOPS: the rule sets, stated as an input ----------
+      const RULES_EXHIBITS = [
+        {
+          id: "R-EX-1",
+          scope: "the exhibit filed is the exhibit that was sealed",
+          when: (d) => changed(d),
+          makes: (d) => editedPaths(d).map((p) => ({
+            node: `the pages of ${p}`,
+            from: "the bytes that were sealed",
+            to: "the bytes in this folder",
+          })),
+        },
+        {
+          id: "R-EX-2",
+          scope: "every exhibit the packet names is part of the bundle",
+          when: (d) => d.missing.length > 0,
+          makes: (d) => d.missing.map((p) => ({
+            node: `the exhibit ${p}`,
+            from: "in the bundle as sealed",
+            to: "not in this folder",
+          })),
+        },
+        {
+          id: "R-EX-3",
+          scope: "a file the packet does not name is not part of the exhibit",
+          when: (d) => d.extra.length > 0,
+          makes: (d) => d.extra.map((x) => ({
+            node: x.path,
+            from: "not in the sealed packet",
+            to: "in this folder",
+            chain: ["R-EX-2"],
+          })),
+        },
+        {
+          id: "R-EX-4",
+          scope: "an exhibit in the wrong cover is the wrong exhibit",
+          when: (d) => d.swapped.length > 0,
+          makes: (d) => d.swapped.map((s) => ({
+            node: `the pages in ${s.path}`,
+            from: s.belongs_to.join(", "),
+            to: `inside the cover of ${s.path}`,
+          })),
+        },
+      ];
 
-  // ---------- the facts the rule sets read, taken from the documents themselves ----------
-  const textIn = (files, path) => {
-    const f = files.find((x) => x.path === path);
-    return f ? E.textOf(f) : "";
-  };
+      const RULES_AGREEMENT = [
+        {
+          id: "R-AG-1",
+          scope: "the terms are the terms both sides hold",
+          when: (d) => changed(d),
+          makes: (d) => editedPaths(d).map((p) => ({
+            node: `the terms in ${p}`,
+            from: "as they were sealed",
+            to: "as they arrived",
+          })),
+        },
+        {
+          id: "R-AG-2",
+          scope: "every document the packet names is part of the agreement",
+          when: (d) => d.missing.length > 0,
+          makes: (d) => d.missing.map((p) => ({
+            node: `the document ${p}`,
+            from: "in the packet as sealed",
+            to: "not in this folder",
+          })),
+        },
+        {
+          id: "R-AG-3",
+          scope: "a file the packet does not name is not part of the agreement",
+          when: (d) => d.extra.length > 0,
+          makes: (d) => d.extra.map((x) => ({
+            node: x.path,
+            from: "not in the sealed packet",
+            to: "in this folder",
+            chain: ["R-AG-2"],
+          })),
+        },
+      ];
 
-  const factsOf = (before, after) => {
-    const days = (s) => {
-      const m = s.match(/within \w+ \((\d+)\) days/);
-      return m ? Number(m[1]) : null;
-    };
-    const indexOf = (files) => {
-      const f = files.find((x) => x.path === "bundle-index.txt");
-      if (!f) return [];
-      return E.textOf(f).split("\n").map((l) => (l.match(/^\s+\d+\s+(\S+)/) || [])[1]).filter(Boolean);
-    };
-    return {
-      payBefore: days(textIn(before, "supply-agreement.txt")),
-      payAfter: days(textIn(after, "supply-agreement.txt")),
-      interestFromDue: /from the due date/.test(textIn(after, "supply-agreement.txt")),
-      signaturePage: after.some((f) => /^\s*(signed|for and on behalf)/im.test(E.textOf(f))),
-      indexAfter: indexOf(after),
-      here: after.map((f) => f.path),
-    };
-  };
+      // Where a rule needs an input the packet does not carry, the node is reported, never filled in.
+      const GAPS_EXHIBITS = [
+        {
+          id: "U-TRANS",
+          scope: "when the folder changed",
+          why: (d) => (changed(d) || moved(d)
+            ? "No transport record travels with the bundle, so whether the change happened before or after it was delivered is undetermined here."
+            : null),
+        },
+      ];
 
-  // ---------- DERVOPS: the rule set, stated as an input ----------
-  const RULES_AGREEMENT = [
-    {
-      id: "R-PAY-1",
-      scope: "clause 7 sets the payment period for every undisputed invoice",
-      when: (d, f) => f.payBefore !== null && f.payBefore !== f.payAfter,
-      makes: (d, f) => [{
-        node: "the due date of every undisputed invoice",
-        from: `day ${f.payBefore} after receipt`,
-        to: `day ${f.payAfter} after receipt`,
-      }],
-    },
-    {
-      id: "R-PAY-2",
-      scope: "clause 8 (late payment) accrues from the due date that clause 7 sets",
-      when: (d, f) => f.interestFromDue && f.payBefore !== f.payAfter,
-      makes: (d, f) => [{
-        node: "the date interest begins to accrue",
-        from: `day ${f.payBefore} after receipt`,
-        to: `day ${f.payAfter} after receipt`,
-        chain: ["R-PAY-1"],
-      }],
-    },
-    {
-      id: "R-PRICE-1",
-      scope: "clause 5 and schedule A fix prices for twelve months from signature",
-      when: (d) => d.edited.some((e) => e.path === "schedule-a-prices.txt") || d.missing.includes("schedule-a-prices.txt"),
-      makes: () => [{ node: "the price line in schedule A", from: "the sealed price", to: "the price in this folder" }],
-    },
-  ];
+      const GAPS_AGREEMENT = [
+        {
+          id: "U-AUTH",
+          scope: "who may change these documents",
+          why: (d) => (changed(d) || moved(d)
+            ? "The packet carries no signature or authority record, so whether anyone entitled to vary these documents agreed the change is not in them."
+            : null),
+        },
+      ];
 
-  const RULES_EXHIBITS = [
-    {
-      id: "R-IDX-1",
-      scope: "the bundle index names the files the bundle is made of",
-      when: (d, f) => f.indexAfter.some((p) => !f.here.includes(p)),
-      makes: (d, f) => f.indexAfter.filter((p) => !f.here.includes(p)).map((p) => ({
-        node: `the index line for ${p}`,
-        from: "resolves to a file",
-        to: "resolves to nothing in this folder",
-      })),
-    },
-    {
-      id: "R-IDX-2",
-      scope: "the index is closed and names itself: a file it does not name is not part of the bundle",
-      when: (d, f) => f.here.some((p) => p !== "bundle-index.txt" && !f.indexAfter.includes(p)),
-      makes: (d, f) => f.here.filter((p) => p !== "bundle-index.txt" && !f.indexAfter.includes(p)).map((p) => ({
-        node: p,
-        from: "not in the bundle",
-        to: "in the folder, unnamed by the index",
-      })),
-    },
-    {
-      id: "R-SEAL-1",
-      scope: "the seal line names the file whose pages these are",
-      when: (d) => d.swapped.length > 0 || d.extra.some((e) => e.is),
-      makes: (d) => [
-        ...d.swapped.map((s) => ({
-          node: `the pages in ${s.path}`,
-          from: s.belongs_to.join(", "),
-          to: `inside the cover of ${s.path}`,
-          chain: ["R-IDX-1"],
-        })),
-        ...d.extra.filter((e) => e.is).map((e) => ({
-          node: `the pages in ${e.path}`,
-          from: e.is,
-          to: "in a file the index does not name",
-          chain: ["R-IDX-2"],
-        })),
-      ],
-    },
-    {
-      id: "R-DUP-1",
-      scope: "two files holding the same pages are one exhibit, not two",
-      when: (d) => d.swapped.length > 0,
-      makes: (d) => d.swapped.map((s) => ({
-        node: s.belongs_to.join(", "),
-        from: "one file in the packet",
-        to: "two files holding the same pages",
-        chain: ["R-SEAL-1"],
-      })),
-    },
-  ];
+      // ---------- DECIOPS: the cost model ----------
+      const COST_MODEL = {
+        id: "cost/1",
+        order: ["reversibility class", "lead time in days", "the path id, ascending"],
+      };
 
-  // Where a rule needs an input the packet does not carry, the node is reported, never filled in.
-  const GAPS_AGREEMENT = [
-    {
-      id: "U-AUTH",
-      scope: "who may vary clause 7",
-      why: (d, f) => (f.payBefore !== f.payAfter
-        ? "The packet carries no signature page, though clause 11 refers to one, so whether anyone with authority to vary clause 7 agreed the change is not in these documents."
-        : null),
-    },
-    {
-      id: "U-RUN",
-      scope: "the buyer's payment run",
-      why: (d, f) => (f.payBefore !== f.payAfter
-        ? "The packet states no payment-run date, so whether an invoice received today would still be paid inside the new period cannot be derived from it."
-        : null),
-    },
-  ];
+      const state = { key: null, set: null, arrived: null, result: null, family: null, facts: null, derived: null, decided: null, step: 1, picked: null, ending: null, trail: [], busy: false };
 
-  const GAPS_EXHIBITS = [
-    {
-      id: "U-TRANS",
-      scope: "when the folder changed",
-      why: (d) => (d.missing.length || d.extra.length || d.swapped.length
-        ? "No transport record travels with the bundle, so whether the change happened before or after delivery is undetermined here."
-        : null),
-    },
-  ];
+      // ---------- the choice cards ----------
+      const buildChoices = () => {
+        $("choices").innerHTML = ORDER.map((key) => {
+          const p = PACKETS[key];
+          return `<button class="choice" type="button" data-key="${key}" aria-pressed="false">
+            <span class="choice__tag">${esc(p.tag)}</span>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.blurb)}</p>
+            <span class="choice__meta">${p.files.length} files &middot; sealed together</span>
+          </button>`;
+        }).join("");
+        for (const el of $("choices").querySelectorAll(".choice"))
+          el.addEventListener("click", () => choose(el.dataset.key));
+      };
 
-  // ---------- DECIOPS: the cost model and the paths it orders ----------
-  const COST_MODEL = {
-    id: "cost/1",
-    order: ["reversibility class", "lead time in days", "the path id, ascending"],
-  };
+      const choose = async (key) => {
+        if (state.busy) return;
+        state.busy = true;
+        for (const el of $("choices").querySelectorAll(".choice"))
+          el.setAttribute("aria-pressed", el.dataset.key === key ? "true" : "false");
+        const p = PACKETS[key];
+        state.key = key;
+        state.step = 1;
+        state.picked = null;
+        state.ending = null;
+        state.trail = [];
+        state.result = null;
+        state.set = await E.seal(p.files);
+        state.arrived = await E.read(p.arrival);
+        state.result = E.compare(state.set.packet, state.arrived);
+        state.family = FAMILY[key];
+        state.facts = factsOf(state.set.list, state.arrived);
+        state.derived = E.derive(state.result, state.facts,
+          state.family === "exhibits" ? RULES_EXHIBITS : RULES_AGREEMENT,
+          state.family === "exhibits" ? GAPS_EXHIBITS : GAPS_AGREEMENT);
+        state.decided = E.select(PATHS[key], COST_MODEL);
+        state.busy = false;
+        $("walk").classList.add("on");
+        $("walkWho").textContent = `Packet ${p.tag} - ${p.title}`;
+        render();
+        $("walk").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
 
-  const PATHS = {
-    intact: [],
-    edited: [
-      { id: "P-1", do: "Send the folder back and ask for the sealed copy again", reversible: true, lead: 3,
-        needs: "the other side to answer", forecloses: "nothing: the folder stays as evidence while you wait" },
-      { id: "P-2", do: "Accept ninety days and seal a new packet at the state you now hold", reversible: false, lead: 0,
-        needs: "the authority that may vary clause 7", forecloses: "the thirty-day position, once anything is done on the new seal" },
-      { id: "P-3", do: "Keep the folder, mark the deviation on the sheet, and treat it as unsealed", reversible: true, lead: 0,
-        needs: "nothing", forecloses: "citing this folder as the sealed folder without the note" },
-    ],
-    renamed: [
-      { id: "P-1", do: "Rename the file back to the name the index and its seal line use", reversible: true, lead: 0,
-        needs: "nothing", forecloses: "nothing" },
-      { id: "P-2", do: "Keep the name, record the mapping on the sheet, and send the note with the bundle", reversible: true, lead: 0,
-        needs: "nothing", forecloses: "the bundle reading as the sealed set without the note" },
-      { id: "P-3", do: "Re-seal the bundle under the new name", reversible: false, lead: 0,
-        needs: "the authority that may replace the seal", forecloses: "the original seal, and the card that carries it" },
-    ],
-    swapped: [
-      { id: "P-1", do: "Restore the photographs exhibit from the sealed copy", reversible: true, lead: 0,
-        needs: "a sealed copy to restore from", forecloses: "nothing" },
-      { id: "P-2", do: "Ask the sender for the exhibit the seal names", reversible: true, lead: 2,
-        needs: "the sender to answer", forecloses: "nothing while you wait" },
-      { id: "P-3", do: "Re-seal what is in the folder now", reversible: false, lead: 0,
-        needs: "the authority that may replace the seal", forecloses: "the original seal, and the record of what left" },
-    ],
-  };
+      const go = (to) => {
+        if (String(to).startsWith("end:")) { state.ending = String(to).slice(4); }
+        else if (to === "outcome") { state.ending = null; state.step = "outcome"; }
+        else { state.ending = null; state.step = Number(to); }
+        render();
+        const top = $("walk");
+        if (top) top.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
 
-  const state = { key: null, set: null, arrived: null, result: null, family: null, facts: null, derived: null, decided: null, step: 1, picked: null, ending: null, trail: [], busy: false };
+      const render = () => {
+        const p = PACKETS[state.key];
+        $("rail").innerHTML = state.trail
+          .map((t, i) => `<b class="${i === state.trail.length - 1 ? "you" : "done"}">${t}</b>`)
+          .join("");
+        const body = $("step");
+        if (state.ending) {
+          body.innerHTML = endingHTML();
+        } else {
+          body.innerHTML = [stepSealed, stepArrived, stepCompared, stepLocated, stepDerived, stepDecided, stepSheet, stepCard][state.step - 1](p);
+        }
+        wire();
+        if (state.step === 7 && !state.ending) fillSheet();
+        if (state.step === 8 && !state.ending) fillCard();
+      };
 
-  // ---------- the choice cards ----------
-  const buildChoices = () => {
-    $("choices").innerHTML = ORDER.map((key) => {
-      const p = PACKETS[key];
-      return `<button class="choice" type="button" data-key="${key}" aria-pressed="false">
-        <span class="choice__tag">Packet ${p.tag}</span>
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.blurb)}</p>
-        <span class="choice__meta">${p.files.length} files &middot; sealed together</span>
-      </button>`;
-    }).join("");
-    for (const el of $("choices").querySelectorAll(".choice"))
-      el.addEventListener("click", () => choose(el.dataset.key));
-  };
+      const fileTable = (rows) => `<table class="sheet">
+        <thead><tr><th>File</th><th>Bytes</th><th>SHA-256</th></tr></thead>
+        <tbody>${rows.map((f) => `<tr><td>${esc(f.path)}</td><td>${f.bytes}</td><td>${esc(f.sha256)}</td></tr>`).join("")}</tbody>
+      </table>`;
 
-  const choose = async (key) => {
-    if (state.busy) return;
-    state.busy = true;
-    for (const el of $("choices").querySelectorAll(".choice"))
-      el.setAttribute("aria-pressed", String(el.dataset.key === key));
-    const p = PACKETS[key];
-    state.key = key;
-    state.step = 1;
-    state.picked = null;
-    state.ending = null;
-    state.trail = [];
-    state.result = null;
-    state.set = await E.seal(p.files);
-    const arrival = E.arrive(state.set, p.arrive);
-    state.arrived = await E.read(arrival);
-    state.result = E.compare(state.set.packet, state.arrived);
-    state.family = FAMILY[key];
-    state.facts = factsOf(state.set.list, state.arrived);
-    state.derived = E.derive(state.result, state.facts,
-      state.family === "exhibits" ? RULES_EXHIBITS : RULES_AGREEMENT,
-      state.family === "exhibits" ? GAPS_EXHIBITS : GAPS_AGREEMENT);
-    state.decided = E.select(PATHS[key], COST_MODEL);
-    state.busy = false;
-    $("walk").classList.add("on");
-    $("walkWho").textContent = `Packet ${p.tag} - ${p.title}`;
-    render();
-    $("walk").scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const go = (to) => {
-    if (String(to).startsWith("end:")) { state.ending = String(to).slice(4); }
-    else if (to === "outcome") { state.ending = null; state.step = "outcome"; }
-    else { state.ending = null; state.step = Number(to); }
-    render();
-    const top = $("walk");
-    if (top) top.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const render = () => {
-    const p = PACKETS[state.key];
-    $("rail").innerHTML = state.trail
-      .map((t, i) => `<b class="${i === state.trail.length - 1 ? "you" : "done"}">${esc(t)}</b>`)
-      .join("");
-    const body = $("step");
-    if (state.ending) body.innerHTML = endingHTML();
-    else if (state.step === "outcome") body.innerHTML = outcomeHTML();
-    else body.innerHTML = [stepSealed, stepArrived, stepCompared, stepLocated, stepDerived, stepDecided, stepSheet, stepCard][state.step - 1](p);
-    wire();
-    if (state.step === 7 && !state.ending) fillSheet();
-    if (state.step === 8 && !state.ending) fillCard();
-  };
-
-  const fileTable = (rows) => `<table class="sheet">
-    <thead><tr><th>File</th><th>Bytes</th><th>SHA-256</th></tr></thead>
-    <tbody>${rows.map((f) => `<tr><td>${esc(f.path)}</td><td>${f.bytes}</td><td>${esc(f.sha256)}</td></tr>`).join("")}</tbody>
-  </table>`;
-
-  // ---------- 1 ----------
-  const stepSealed = (p) => {
-    const packet = state.set.packet;
-    return `
-      <h3>1. What left the office</h3>
-      <p class="muted" style="margin:0">Sealed here and now, in this tab, a second before you read this line.</p>
-      <div class="answers"><b>${packet.count} files</b> &middot; ${packet.bytes} bytes
+      // ---------- 1 ----------
+      const stepSealed = (p) => {
+        const packet = state.set.packet;
+        return `
+          <h3>1. What left the office</h3>
+          <p class="muted" style="margin:0">Sealed here and now, in this tab, a second before you read this line.</p>
+          <div class="answers"><b>${packet.count} files</b> &middot; ${packet.bytes} bytes
 <b>packet id</b> ${esc(packet.id)}
 <b>card code</b> ${esc(E.codeOf(packet.packet))}
 <b>packet hash</b> ${esc(packet.packet)}</div>
-      <p>Each file has its own fingerprint, and the list of those fingerprints is hashed again into one packet hash. The first twelve characters of that hash are the code on the card. Change one byte in one file and the whole chain changes, which is why the list is worth more than a folder of files.</p>
-      ${fileTable(state.set.list)}
-      <p class="note" style="margin:0">The seal line on the end of each file is the file's own fingerprint, written into the file. That is what lets a printed page be tied back to a packet.</p>
-      <div class="doors">
-        <button class="door" type="button" data-go="2"><b>Let what came back in</b><span>the same names, whatever the bytes are now</span></button>
-        <button class="door" type="button" data-go="3"><b>Compare without opening it</b><span>straight to the verdict</span></button>
-      </div>`;
-  };
+          <p class="note" style="margin-top:4px">Each file has its own fingerprint, and the list of those fingerprints is hashed again into one packet hash. The first twelve characters of that hash are the code on the card. Change one byte in one file and the whole chain changes, which is why the list is worth more than a folder of files.</p>
+          ${fileTable(state.set.list)}
+          <div class="doors">
+            <button class="door" type="button" data-go="2">Let what came back in</button>
+            <button class="door" type="button" data-go="3">Compare them</button>
+          </div>`;
+      };
 
-  // ---------- 2 ----------
-  const stepArrived = (p) => `
-      <h3>2. What came back</h3>
-      <p>${esc(p.arrived)}</p>
-      ${p.arrive.edit || p.arrive.replace ? `<p class="note" style="margin:0">The change was made to the bytes, deliberately, so that the comparison on the next step has something true to find. Nothing about the result is written into this page in advance.</p>` : ""}
-      ${fileTable(state.arrived)}
-      <div class="doors">
-        <button class="door" type="button" data-go="3"><b>Compare them</b><span>every file, by its bytes</span></button>
-      </div>`;
+      // ---------- 2 ----------
+      const stepArrived = (p) => `
+        <h3>2. What came back</h3>
+        <p>${esc(p.arrived)}</p>
+        ${p.arrive && (p.arrive.edit || p.arrive.replace) ? `<p class="note" style="margin:0">The change was made to the bytes, deliberately, so that the comparison on the next step has something true to find. Nothing about the result is written into this page in advance.</p>` : ""}
+        ${fileTable(state.arrived)}
+        <div class="doors">
+          <button class="door" type="button" data-go="3">Compare them</button>
+        </div>`;
 
-  // ---------- 3 ----------
-  const stepCompared = (p) => {
-    const r = state.result;
-    return `
-      <h3>3. The comparison</h3>
-      <p>Every file in the folder is hashed again and matched against the list. Not the file names: the bytes. A name proves nothing on its own.</p>
-      <div class="verdict ${r.same ? "good" : "bad"}" role="status">${esc(r.verdict)}</div>
-      ${r.lines.length ? `<output class="answers">${esc(r.lines.join("\n"))}</output>` : `<output class="answers">no differences</output>`}
-      <p>${esc(p.meaning)}</p>
-      <div class="doors">
-        <button class="door" type="button" data-go="4"><b>Quote the clause as you remember it</b><span>a paragraph, found by its exact bytes</span></button>
-        ${r.same
-          ? `<button class="door" type="button" data-go="7"><b>Print the sheet</b><span>the record, with the packet hash on it</span></button>`
-          : `<button class="door" type="button" data-go="5"><b>Ask what follows from it</b><span>the rule set, applied to this difference</span></button>
-        <button class="door" type="button" data-go="end:accepted"><b>Accept the folder</b><span>keep it as it stands and carry on</span></button>`}
-      </div>`;
-  };
+      // ---------- 3 ----------
+      const stepCompared = (p) => {
+        const r = state.result;
+        return `
+          <h3>3. The comparison</h3>
+          <p>Every file in the folder is hashed again and matched against the list. Not the file names: the bytes. A name proves nothing on its own.</p>
+          <div class="verdict ${r.same ? "good" : "bad"}" role="status">${esc(r.verdict)}</div>
+          ${r.lines.length ? `<output class="answers">${esc(r.lines.join("\n"))}</output>` : `<output class="answers">no differences</output>`}
+          <p>${esc(p.meaning)}</p>
+          <div class="doors">
+            <button class="door" type="button" data-go="4">Quote the clause as you remember it</button>
+            <button class="door" type="button" data-go="7">Turn it into a record</button>
+            <button class="door" type="button" data-go="end:stopped">Finish here</button>
+          </div>`;
+      };
 
-  // ---------- 4 ----------
-  const stepLocated = (p) => {
-    const probe = p.probes[0];
-    const para = E.paragraphIn(probe.from === "sealed" ? state.set.list : state.arrived, probe.needle);
-    return `
-      <h3>4. A paragraph, quoted back</h3>
-      <p>Paste the words a reader is relying on. If they are in the packet, this names the file and the line. One character different and it says so. The box below holds a whole paragraph, because a paragraph is what gets quoted.</p>
-      <div class="field">
-        <label for="quote">The quote</label>
-        <textarea id="quote" spellcheck="false">${esc(para ? para.text : "")}</textarea>
-        <span class="hint">${esc(probe.where)}. Edit a character and try again, if you want to see what that does.</span>
-      </div>
-      <div class="choicegrid">
-        <button class="btn" type="button" id="findBtn">Find it in the packet</button>
-        ${p.probes[1] ? `<button class="btn ghost" type="button" id="probe2" data-needle="${esc(p.probes[1].needle)}" data-from="${esc(p.probes[1].from || "arrived")}">${esc(p.probes[1].label)}</button>` : ""}
-      </div>
-      <div class="verdict idle" id="findVerdict" role="status">Nothing searched yet.</div>
-      <output class="lines" id="findLines"></output>
-      <div class="doors">
-        <button class="door" type="button" data-go="5"><b>Ask what follows from it</b><span>the rule set, applied to the difference you found</span></button>
-        <button class="door" type="button" data-go="7"><b>Go straight to the sheet</b><span>the record, without the reasoning</span></button>
-      </div>`;
-  };
+      // ---------- 4 ----------
+      const stepLocated = (p) => {
+        const probe = p.probes[0];
+        const para = paragraphIn(probe.from === "sealed" ? state.set.list : state.arrived, probe.needle);
+        return `
+          <h3>4. A paragraph, quoted back</h3>
+          <p>Paste the words a reader is relying on. If they are in the packet, this names the file and the line. One character different and it says so. The box below holds a whole paragraph, because a paragraph is what gets quoted.</p>
+          <div class="field">
+            <label for="quote">The quote</label>
+            <textarea id="quote" spellcheck="false">${esc(para ? para.text : "")}</textarea>
+            <span class="hint">${esc(p.where)}. Edit a character and try again, if you want to see what that does.</span>
+          </div>
+          <div class="choicegrid">
+            <button class="btn" type="button" id="findBtn">Find it in the packet</button>
+            ${p.probes[1] ? `<button class="btn ghost" type="button" id="probe2" data-needle="${esc(p.probes[1].needle)}" data-from="${esc(p.probes[1].from || "arrived")}">${esc(p.probes[1].label)}</button>` : ""}
+          </div>
+          <div class="verdict idle" id="findVerdict" role="status">Looking</div>
+          <output class="lines" id="findLines"></output>
+          <div class="doors">
+            <button class="door" type="button" data-go="5">Ask what follows from it</button>
+            <button class="door" type="button" data-go="7">Go straight to the sheet</button>
+          </div>`;
+      };
 
-  const wireFind = () => {
-    const run = async () => {
-      const quote = $("quote").value;
-      const v = $("findVerdict"), out = $("findLines");
-      v.className = "verdict idle";
-      v.textContent = "Looking\u2026";
-      out.textContent = "";
-      const hit = await E.find(state.arrived, quote);
-      if (hit.found) {
-        v.className = "verdict good";
-        v.textContent = hit.hits.length > 1 ? `in the packet, in ${hit.hits.length} files` : "in the packet";
-        out.textContent = hit.hits.map((h) => `${h.path} \u00b7 line ${h.line} \u00b7 ${E.short(h.sha256)}`).join("\n") +
-          (hit.how !== "as given" ? `\n(matched ${hit.how})` : "");
-      } else {
-        v.className = "verdict bad";
-        v.textContent = "not in this packet";
-        out.textContent = "The words are not in any file in the folder. That is all this says: not that the paragraph never existed, and not who removed it.";
-      }
-    };
-    $("findBtn").addEventListener("click", run);
-    const second = $("probe2");
-    if (second) second.addEventListener("click", () => {
-      const para = E.paragraphIn(second.dataset.from === "sealed" ? state.set.list : state.arrived, second.dataset.needle);
-      $("quote").value = para ? para.text : "";
-      run();
-    });
-  };
+      const wireFind = () => {
+        const run = async () => {
+          const quote = $("quote").value;
+          const v = $("findVerdict"), out = $("findLines");
+          v.className = "verdict idle";
+          v.textContent = "Looking\u2026";
+          out.textContent = "";
+          const here = await E.find(state.arrived, quote);
+          const sealed = here.found ? null : await E.find(state.set.list, quote);
+          if (here.found) {
+            v.className = "verdict good";
+            v.textContent = here.hits.length > 1 ? `in the packet, in ${here.hits.length} files` : "in the packet";
+            out.textContent = here.hits.map((h) => `${h.path} \u00b7 line ${h.line} \u00b7 ${E.short(h.sha256)}`).join("\n") +
+              (here.how !== "as given" ? `\n(matched ${here.how})` : "");
+          } else if (sealed && sealed.found) {
+            v.className = "verdict bad";
+            v.textContent = "in the sealed packet, not in what came back";
+            out.textContent = sealed.hits.map((h) => `${h.path} \u00b7 line ${h.line} \u00b7 ${E.short(h.sha256)}`).join("\n") +
+              "\nThe words are in the packet as it was sealed, and not in the folder as it arrived.";
+          } else {
+            v.className = "verdict bad";
+            v.textContent = "not in either version of the packet";
+            out.textContent = "The words are not in any file in this folder, sealed or arrived. That is all this says: not that the paragraph never existed, and not who removed it.";
+          }
+        };
+        $("findBtn").addEventListener("click", run);
+        const second = $("probe2");
+        if (second) second.addEventListener("click", () => {
+          const para = paragraphIn(second.dataset.from === "sealed" ? state.set.list : state.arrived, second.dataset.needle);
+          $("quote").value = para ? para.text : "";
+          run();
+        });
+      };
 
-  // ---------- 5 ----------
-  const stepDerived = () => {
-    const d = state.derived;
-    const rules = state.family === "exhibits" ? "EXHIBIT-RULES/1" : "AGREEMENT-RULES/1";
-    const lines = [`<b>rule set</b> ${rules} - ${d.fired.length + d.quiet.length} rules, ${d.fired.length} reaching the delta`];
-    if (!d.fired.length) lines.push("no rule reached the delta, so nothing is carried forward");
-    for (const f of d.fired) {
-      lines.push(`<b>${esc(f.id)}</b> ${esc(f.scope)}`);
-      for (const i of f.items) {
-        lines.push(`  -> ${esc(i.node)}`, `     was  ${esc(i.from)}`, `     now  ${esc(i.to)}`);
-        if (i.chain) lines.push(`     chain ${esc(i.chain.join(" > "))}`);
-      }
-    }
-    return `
-      <h3>5. What follows from it</h3>
-      <p>The comparison said what changed. This step takes only that difference and a stated rule set, and reduces them to what the rules require: one consequence per rule that reaches the change, and by name the rules that do not. Nothing here picks a correction; that is the next step.</p>
-      <div class="answers">${lines.join("\n")}</div>
-      <p class="plantag" style="margin:16px 0 6px">Rules the change does not reach</p>
-      <ul class="tick">${d.quiet.map((q) => `<li><b>${esc(q.id)}</b> ${esc(q.scope)}</li>`).join("") || "<li>every rule in the set reached the delta</li>"}</ul>
-      <p class="plantag" style="margin:16px 0 6px">Undetermined</p>
-      ${d.open.length
-        ? `<div class="answers" style="background:var(--red)">${d.open.map((o) => `<b>${esc(o.id)}</b> ${esc(o.scope)}\n${esc(o.why)}`).join("\n\n")}</div>`
-        : `<div class="verdict idle">Nothing undetermined: every input these rules need is in the packet.</div>`}
-      <p class="note" style="margin:0">${esc(d.stopped)}</p>
-      <div class="doors">
-        <button class="door" type="button" data-go="6"><b>Choose a correction</b><span>the paths, the cost model, and your call</span></button>
-        <button class="door" type="button" data-go="end:stopped"><b>Stop at what follows</b><span>the consequences, with nothing chosen</span></button>
-      </div>`;
-  };
+      // ---------- 5 ----------
+      const stepDerived = () => {
+        const d = state.derived;
+        const rules = state.family === "exhibits" ? "EXHIBIT-RULES/1" : "AGREEMENT-RULES/1";
+        const lines = [`<b>rule set</b> ${rules} - ${d.fired.length + d.quiet.length} rules, ${d.fired.length} reaching the delta`];
+        if (!d.fired.length) lines.push("no rule reached the delta, so nothing is carried forward");
+        for (const f of d.fired) {
+          lines.push(`<b>${esc(f.id)}</b> ${esc(f.scope)}`);
+          for (const i of f.items) {
+            lines.push(`  -> ${esc(i.node)}`, `     was  ${esc(i.from)}`, `     now  ${esc(i.to)}`);
+            if (i.chain) lines.push(`     chain ${esc(i.chain.join(" > "))}`);
+          }
+        }
+        return `
+          <h3>5. What follows from it</h3>
+          <p>The comparison said what changed, and this step takes only that difference and a stated rule set, and reduces them to what the rules require: one consequence per rule that reaches the change, and by name the rules that do not. Nothing here picks a correction; that is the next step.</p>
+          <div class="answers">${lines.join("\n")}</div>
+          <p class="plantag" style="margin:16px 0 6px">Rules the change does not reach</p>
+          ${d.quiet.length ? `<ul class="tick">${d.quiet.map((q) => `<li><b>${esc(q.id)}</b> ${esc(q.scope)}</li>`).join("")}</ul>` : ""}
+          <p class="plantag" style="margin:16px 0 6px">Undetermined</p>
+          ${d.open.length
+            ? `<div class="answers" style="background:var(--red)">${d.open.map((o) => `<b>${esc(o.id)}</b> ${esc(o.scope)}\n${esc(o.why)}`).join("\n\n")}</div>`
+            : `<div class="verdict idle">nothing undetermined: every input these rules need is in the packet.</div>`}
+          <p class="note" style="margin-top:18px">${esc(d.stopped)}</p>
+          <div class="doors">
+            <button class="door" type="button" data-go="6">Choose a correction</button>
+            <button class="door" type="button" data-go="end:stopped">Stop at what follows</button>
+          </div>`;
+      };
 
-  // ---------- 6 ----------
-  const stepDecided = () => {
-    const s = state.decided;
-    const d = state.derived;
-    const model = `cost model <span class="id">${esc(COST_MODEL.id)}</span> - ${esc(COST_MODEL.order.join(", then "))}`;
-    if (!s.chosen) {
-      return `
-      <h3>6. What to do about it</h3>
-      <p>Selection takes the corrections the difference leaves open, the constraint set and a cost model that is written down, and reduces them to one. Here the difference is empty, so there is nothing to correct and nothing to select. Selection is not execution: with nothing missing, nothing is chosen and nothing is done.</p>
-      <div class="verdict idle">no admissible correction: the packet arrived as it was sealed</div>
-      <p class="note" style="margin:0">${model}</p>
-      <div class="doors">
-        <button class="door" type="button" data-go="7"><b>Turn it into a record</b><span>the sheet and the card</span></button>
-      </div>`;
-    }
-    const c = s.chosen;
-    const rows = s.order.map((p) => `<tr><td>${esc(p.id)}</td><td>${p.reversible ? "reversible" : "irreversible"}</td><td>${p.lead}</td><td>${esc(p.do)}</td></tr>`).join("");
-    const rest = s.order.length - 1;
-    return `
-      <h3>6. What to do about it</h3>
-      <p>Each correction is written down with the two things the cost model reads - whether it can be undone, and how long it takes - and with the authority it needs. The order below is computed from those, so a tie never depends on the order the paths happened to be written in.</p>
-      <p class="note" style="margin:0">${model}</p>
-      <table><thead><tr><th>Path</th><th>Class</th><th>Lead</th><th>Correction</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="verdict good">the model selects ${esc(c.id)} - ${c.reversible ? "reversible" : "irreversible"} - ${c.lead} day${c.lead === 1 ? "" : "s"}</div>
-      <div class="answers"><b>selected on</b> ${esc(COST_MODEL.order[0])}, then ${esc(COST_MODEL.order[1])}, then ${esc(COST_MODEL.order[2])}; ${rest} other path${rest === 1 ? "" : "s"} ranked below it
-<b>needs first</b> ${esc(c.needs)}
-<b>forecloses</b> ${esc(c.forecloses)}${d.open.length ? `\n<b>still undetermined</b> ${d.open.map((o) => esc(o.id)).join(", ")} - selection cannot settle ${d.open.length === 1 ? "it" : "them"}; the authority that owns each one has to` : ""}</div>
-      <p class="plantag" style="margin:16px 0 0">Your call</p>
-      <div class="doors">${s.order.map((x) => `<button class="door" type="button" data-go="outcome" data-pick="${esc(x.id)}"><b>${esc(x.id)} - ${esc(x.do)}</b><span>${x.reversible ? "reversible" : "irreversible"} - ${x.lead} day${x.lead === 1 ? "" : "s"} - forecloses ${esc(x.forecloses)}</span></button>`).join("")}
-      </div>`;
-  };
+      // ---------- 6 ----------
+      const stepDecided = () => {
+        const s = state.decided;
+        const model = s.chosen;
+        const rest = s.order.slice(1);
+        const tally = [`<b>cost model</b> ${esc(COST_MODEL.id)} - ${esc(COST_MODEL.order.join(", "))}`,
+          `<b>selected</b> ${esc(model.id)} - ${model.reversible ? "reversible" : "irreversible"}, ${model.lead} day${model.lead === 1 ? "" : "s"} of lead time`,
+          `<b>not selected</b>`];
+        for (const p of rest) {
+          tally.push(`  ${esc(p.id)}  ${p.reversible ? "reversible" : "irreversible"}  ${p.lead} day${p.lead === 1 ? "" : "s"}`);
+          tally.push(`     ${esc(p.do)}`);
+        }
+        return `
+          <h3>6. What to do about it</h3>
+          <p>Selection takes the corrections the difference leaves open, the constraint set and a cost model that is written down, and reduces them to one. The model here ranks the three paths this packet offers: reversibility first, then lead time, then the path id. Selection is not execution: one path is named, and nothing is done.</p>
+          <div class="verdict good" role="status">the stated cost model selects ${esc(model.id)} - ${esc(model.do)}</div>
+          <div class="answers">${tally.join("\n")}</div>
+          <div class="doors">
+            <button class="door" type="button" data-go="7">Turn it into a record</button>
+            <button class="door" type="button" data-go="end:done">Finish here</button>
+          </div>`;
+      };
 
-  // ---------- 7 ----------
-  const stepSheet = (p) => `
-      <h3>7. The sheet</h3>
-      <p>One page listing every file and its fingerprint, with the packet at the top of it. Print it and file it with the packet, so a reader with no software can compare the twelve characters on a page against the sheet.</p>
-      <div id="sheetSlot"></div>
-      <div class="stepfoot">
-        <button class="btn ghost" type="button" id="printSheet">Print the sheet</button>
-      </div>
-      <div class="doors">
-        <button class="door" type="button" data-go="8"><b>Sign it with the card</b><span>twelve characters a person can compare</span></button>
-        <button class="door" type="button" data-go="end:done"><b>Finish here</b><span>your route, and what it established</span></button>
-      </div>`;
+      // ---------- 7 ----------
+      const stepSheet = (p) => `
+        <h3>7. The sheet</h3>
+        <p>One page listing every file and its fingerprint, with the packet at the top of it. Print it and file it with the packet, so a reader with no software can compare the twelve characters on a page against the sheet.</p>
+        <div id="sheetSlot"></div>
+        <div class="stepfoot">
+          <button class="btn ghost" type="button" id="printSheet">Print the sheet</button>
+          <button class="btn ghost" type="button" id="otherCard">Try a card from another packet</button>
+        </div>
+        <div class="doors">
+          <button class="door" type="button" data-go="8">Sign it with the card</button>
+          <button class="door" type="button" data-go="end:done">Finish here</button>
+        </div>`;
 
-  const sheetHTML = () => {
-    const p = state.set.packet;
-    return `<div class="panel pad">
-      <div style="font-family:var(--display);text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em">Snapshot sheet</div>
-      <p class="note" style="margin:6px 0 2px">Packet <span class="id">${esc(p.id)}</span> &middot; ${p.count} files &middot; ${p.bytes} bytes &middot; taken ${esc(p.taken_at)}</p>
-      <p class="note" style="margin:0 0 14px">Packet hash <span class="id">${esc(p.packet)}</span></p>
-      ${fileTable(state.set.list)}
-      <p class="note" style="margin-top:12px">Print this page and it is a record with no software in it: every file, its size, and its fingerprint.</p>
-    </div>`;
-  };
+      const sheetHTML = () => {
+        const p = state.set.packet;
+        return `<div class="panel pad">
+          <div style="font-family:var(--display);text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em">Snapshot sheet</div>
+          <p class="note" style="margin:6px 0 2px">Packet <span class="id">${esc(p.id)}</span> &middot; ${p.count} files &middot; ${p.bytes} bytes &middot; taken ${esc(p.taken_at)}</p>
+          <p class="note" style="margin:0">Packet hash <span class="id">${esc(p.packet)}</span></p>
+          ${fileTable(state.set.list)}
+          <p class="note" style="margin-top:12px">Print this page and it is a record with no software in it: every file, its size, and its fingerprint.</p>
+        </div>`;
+      };
 
-  const fillSheet = () => {
-    $("sheetSlot").innerHTML = sheetHTML();
-    $("printSheet").addEventListener("click", () => {
-      $("sheetprint").innerHTML = sheetHTML();
-      window.print();
-    });
-  };
+      const otherKey = () => ORDER[(ORDER.indexOf(state.key) + 1) % ORDER.length];
 
-  // ---------- 6 ----------
-  const stepCard = (p) => `
-      <h3>8. The card</h3>
-      <p>One card per packet. Twelve characters for a person to match by eye, the full hash for when they disagree, and a code that carries the whole line. The card names its own format, so it can arrive in a message or a printout without a server deciding which copy is right.</p>
-      <div id="cardSlot"></div>
-      <div class="codefield">
-        <label for="cardCode" class="plantag" style="margin-bottom:8px">The card's code</label>
-        <input type="text" id="cardCode" placeholder="0000-0000-0000" autocomplete="off" spellcheck="false" />
-        <span class="hint">Type the twelve characters, or paste the whole card line, from whatever brought it.</span>
-        <span id="cardNote" class="cardnote" role="status"></span>
-      </div>
-      <div class="stepfoot">
-        <button class="btn ghost" type="button" id="printCard">Print the card</button>
-        <button class="btn ghost" type="button" id="otherCard">Try a card from another packet</button>
-      </div>
-      <div class="doors">
-        <button class="door" type="button" data-go="end:done"><b>That is the whole thing</b><span>your route, and what it established</span></button>
-      </div>`;
+      const fillSheet = () => {
+        $("sheetSlot").innerHTML = sheetHTML();
+        $("printSheet").addEventListener("click", () => {
+          $("sheetprint").innerHTML = sheetHTML();
+          window.print();
+        });
+        $("otherCard").addEventListener("click", async () => {
+          const other = otherKey();
+          const set = await E.seal(PACKETS[other].files);
+          go(8);
+          $("cardCode").value = E.codeOf(set.packet.packet);
+          checkCode();
+        });
+      };
 
-  const cardHTML = () => {
-    const p = state.set.packet;
-    return `<div class="card">
-      <div class="card__top">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#reticle"/></svg>
-        <b>Snapshot</b><i>Seal card</i>
-      </div>
-      <div class="card__code">${esc(E.codeOf(p.packet))}</div>
-      <div class="card__meta">${p.count} file${p.count === 1 ? "" : "s"} &middot; ${p.bytes} bytes<br>sealed ${esc(String(p.taken_at).slice(0, 10))}</div>
-      <div class="card__qr">${qrSvg(E.cardLine(p))}</div>
-      <div class="card__say">Hold the packet. Type the line, or scan the code; the hash settles a disagreement.</div>
-      <div class="card__line">${esc(E.cardLine(p))}</div>
-    </div>`;
-  };
+      // ---------- 8 ----------
+      const stepCard = (p) => `
+        <h3>8. The card</h3>
+        <p>One card per packet. Twelve characters for a person to match by eye, the full hash for when they disagree, and a code that carries the whole line. The card names its own format, so it can arrive in a message or a printout without a server deciding which copy is right.</p>
+        <div id="cardSlot"></div>
+        <div class="codefield">
+          <label for="cardCode" class="plantag" style="margin-bottom:8px">The card's code</label>
+          <input type="text" id="cardCode" placeholder="0000-0000-0000" autocomplete="off" spellcheck="false" />
+          <span class="hint">Type the twelve characters, or paste the whole card line, from whatever brought it.</span>
+          <span id="cardNote" class="cardnote" role="status"></span>
+        </div>
+        <div class="stepfoot">
+          <button class="btn ghost" type="button" id="printCard">Print the card</button>
+          <button class="btn ghost" type="button" id="otherCard2">Try a card from another packet</button>
+        </div>
+        <div class="doors">
+          <button class="door" type="button" data-go="end:done"><b>That is the whole thing</b><span>your route, and what it established</span></button>
+        </div>`;
 
-  const fillCard = async () => {
-    $("cardSlot").innerHTML = cardHTML();
-    $("cardCode").addEventListener("input", checkCode);
-    $("printCard").addEventListener("click", () => {
-      $("cardprint").innerHTML = cardHTML();
-      document.body.classList.add("cardprint");
-      window.print();
-    });
-    $("otherCard").addEventListener("click", async () => {
-      // A and B are sealed from the same documents, so they share a packet hash. Another packet
-      // has to be one of the exhibit bundles for the card to have something to disagree with.
-      const other = state.key === "renamed" || state.key === "swapped" ? "intact" : "renamed";
-      const set = await E.seal(PACKETS[other].files);
-      $("cardCode").value = E.codeOf(set.packet.packet);
-      checkCode();
-    });
-  };
+      const cardHTML = () => {
+        const p = state.set.packet;
+        return `<div class="card">
+          <div class="card__top">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#reticle"/></svg>
+            <b>Snapshot</b><i>Seal card</i>
+          </div>
+          <div class="card__code">${esc(E.codeOf(p.packet))}</div>
+          <div class="card__meta">${p.count} file${p.count === 1 ? "" : "s"} &middot; ${p.bytes} bytes<br>sealed ${esc(String(p.taken_at).slice(0, 10))}</div>
+          <div class="card__qr">${qrSvg(E.cardLine(p))}</div>
+          <div class="card__say">Hold the packet. Type the line, or scan the code; the hash settles a disagreement.</div>
+          <div class="card__line">${esc(E.cardLine(p))}</div>
+        </div>`;
+      };
 
-  const checkCode = () => {
-    const note = $("cardNote");
-    const card = E.parseCard($("cardCode").value);
-    note.className = "";
-    if (!card.hash && !card.code) { note.textContent = ""; return; }
-    const packet = E.parseCard(state.set.packet.packet);
-    const same = card.hash ? card.hash === packet.hash : card.code === packet.code;
-    if (same) {
-      note.className = "good";
-      note.textContent = card.hash ? "the card's hash and the packet are the same bytes" : "the card and the packet are the same packet";
-    } else {
-      note.className = "bad";
-      note.textContent = card.hash ? "the card's hash and the packet's hash do not agree" : "the card and the packet do not agree";
-    }
-  };
+      const fillCard = () => {
+        $("cardSlot").innerHTML = cardHTML();
+        $("cardCode").addEventListener("input", checkCode);
+        $("printCard").addEventListener("click", () => {
+          $("cardprint").innerHTML = cardHTML();
+          document.body.classList.add("cardprint");
+          window.print();
+        });
+        $("otherCard2").addEventListener("click", async () => {
+          const other = otherKey();
+          const set = await E.seal(PACKETS[other].files);
+          $("cardCode").value = E.codeOf(set.packet.packet);
+          checkCode();
+        });
+      };
 
-  // ---------- the finish ----------
-  // ---------- the fork: your call, and what it costs ----------
-  const outcomeHTML = () => {
-    const model = state.decided.chosen;
-    const mine = state.picked === "model" || !state.picked ? model : PATHS[state.key].find((x) => x.id === state.picked);
-    const same = mine && model && mine.id === model.id;
-    return `
-      <h3>Your call</h3>
-      <p>You took ${esc(mine.id)}: ${esc(mine.do)}. It needs ${esc(mine.needs)} first, and it forecloses ${esc(mine.forecloses)}.</p>
-      <div class="verdict ${same ? "good" : "idle"}">${same ? "the stated cost model selects the same path" : `the stated cost model ranks ${esc(model.id)} first - ${esc(model.do)}`}</div>
-      ${same ? "" : `<p>${mine.reversible ? "Both paths can be undone." : "Yours cannot be undone, and an irreversible step needs the higher bar and a named authority that this packet does not establish."} The model's path is ${model.reversible ? "reversible" : "irreversible"} with ${model.lead} day${model.lead === 1 ? "" : "s"} of lead time; yours is ${mine.reversible ? "reversible" : "irreversible"} with ${mine.lead} day${mine.lead === 1 ? "" : "s"}.</p>`}
-      <div class="doors">
-        <button class="door" type="button" data-go="7"><b>Turn it into a record</b><span>the sheet and the card, whatever was chosen</span></button>
-        <button class="door" type="button" data-go="end:done"><b>Finish here</b><span>your route, and what it established</span></button>
-      </div>`;
-  };
+      const checkCode = () => {
+        const note = $("cardNote");
+        const card = E.parseCard($("cardCode").value);
+        note.className = "";
+        if (!card.hash && !card.code) { note.textContent = ""; return; }
+        const packet = E.parseCard(state.set.packet.packet);
+        const same = card.hash ? card.hash === packet.hash : card.code === packet.code;
+        if (same) {
+          note.className = "cardnote good";
+          note.textContent = card.hash ? "the card's hash and the packet are the same bytes" : "the card and the packet are the same packet";
+        } else {
+          note.className = "cardnote bad";
+          note.textContent = card.hash ? "the card's hash and the packet's hash do not agree" : "the card and the packet do not agree";
+        }
+      };
 
-  const endingHTML = () => {
-    const trail = state.trail.length
-      ? `<div class="answers"><b>your route</b>\n${state.trail.map((t, i) => `${i + 1}. ${esc(t)}`).join("\n")}</div>`
-      : "";
-    const again = `<div class="doors"><button class="door" type="button" data-close="1"><b>Take another packet</b><span>a different folder, a different problem</span></button><a class="door" href="check.html" style="text-decoration:none;color:var(--ink)"><b>Use a folder of your own</b><span>the same interface, your documents</span></a></div>`;
-    if (state.ending === "stopped") {
-      return `
-      <h3>You stopped at the difference</h3>
-      <p>The comparison named what changed, and nothing has followed from it. That is a real answer and a partial one: what the rules require, which correction is cheapest, and what any of them forecloses are still open.</p>
-      <div class="verdict idle">stopped before the rules were applied</div>
-      ${trail}
-      <div class="doors">
-        <button class="door" type="button" data-go="5"><b>Go back and ask what follows</b><span>the rule set, applied to this exact difference</span></button>
-        <button class="door" type="button" data-close="1"><b>Put the folder down</b><span>take another packet</span></button>
-      </div>`;
-    }
-    if (state.ending === "accepted") {
-      return `
-      <h3>You took the folder as it arrived</h3>
-      <p>The comparison named what differs, and the folder on the desk is what gets relied on from here. The card that came with the packet still points at the sealed folder, not this one, so a later check keeps saying the same thing.</p>
-      <div class="verdict bad">the seal and the folder disagree, and the folder was kept</div>
-      ${trail}
-      ${again}`;
-    }
-    const picked = state.picked && state.picked !== "model" ? PATHS[state.key].find((x) => x.id === state.picked) : null;
-    const model = state.decided.chosen;
-    const note = picked && model && picked.id !== model.id
-      ? `<p class="note">You took ${esc(picked.id)}; the stated cost model ranks ${esc(model.id)} first. Both are recorded above, and the distance between them is the distance between your call and the model's.</p>`
-      : "";
-    return `
-      <h3>That is the whole chain</h3>
-      <p>A list of fingerprints, a comparison, a paragraph found by its exact bytes, what follows from the difference, the correction chosen and the cost it was chosen on, a sheet, and a card with twelve characters on it. No account, no upload, no server in the middle. The folder you walked through never left this tab.</p>
-      <div class="answers">diffops   the folder as it arrived, file by file
+      // ---------- the finish ----------
+      const endingHTML = () => {
+        const trail = state.trail.length
+          ? `<div class="answers"><b>your route</b>\n${state.trail.map((t, i) => `${i + 1}. ${esc(t)}`).join("\n")}</div>`
+          : "";
+        const again = `<div class="doors"><button class="door" type="button" data-close="1"><b>Take another packet</b><span>a different folder, a different problem</span></button><a class="door" href="check.html" style="text-decoration:none;color:var(--ink)"><b>Use a folder of your own</b><span>the same interface, your documents</span></a></div>`;
+        if (state.ending === "stopped") {
+          return `
+          <h3>You stopped at the difference</h3>
+          <p>The comparison named what changed, and nothing has followed from it. That is a real answer and a partial one: what the rules require, which correction is cheapest, and what any of them forecloses are still open.</p>
+          <div class="verdict idle">stopped before the rules were applied</div>
+          ${trail}
+          <div class="doors">
+            <button class="door" type="button" data-go="5"><b>Go back and ask what follows</b><span>the rule set, applied to this exact difference</span></button>
+            <button class="door" type="button" data-close="1"><b>Put the folder down</b><span>take another packet</span></button>
+          </div>`;
+        }
+        return `
+          <h3>That is the whole chain</h3>
+          <p>A list of fingerprints, a comparison, a paragraph found by its exact bytes, what follows from the difference, the correction chosen and the cost it was chosen on, a sheet, and a card with twelve characters on it. No account, no upload, no server in the middle. The folder you walked through never left this tab.</p>
+          <div class="answers">diffops   the folder as it arrived, file by file
 dervops   what the rule set requires, and what it cannot settle
 deciops   one correction, the cost it was chosen on, what it forecloses
 seal      one list, one hash per file
 locate    a paragraph, by its exact bytes
 document  a sheet that needs no software
 carry     twelve characters a person can compare</div>
-      ${trail}
-      ${note}
-      <p>The rule set and the cost model are written into this page for the sample. The product seals, compares, locates, prints and hands you the card; the derivation and the selection run here so the whole chain is visible, not because they run on your folder.</p>
-      ${again}`;
-  };
-
-  const closeWalk = () => {
-    $("walk").classList.remove("on");
-    for (const el of $("choices").querySelectorAll(".choice")) el.setAttribute("aria-pressed", "false");
-    state.key = null;
-    $("choices").scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const wire = () => {
-    for (const el of $("step").querySelectorAll("[data-go]"))
-      el.addEventListener("click", () => {
-        if (el.dataset.pick) state.picked = el.dataset.pick;
-        state.trail.push(el.querySelector("b").textContent);
-        go(el.dataset.go);
-      });
-    for (const el of $("step").querySelectorAll("[data-close]"))
-      el.addEventListener("click", closeWalk);
-    if (state.step === 4 && !state.ending) wireFind();
-  };
-
-  // ---------- qr ----------
-  // qr:begin
-  const qrMatrix = (() => {
-    const EXP = new Array(512), LOG = new Array(256);
-    (() => {
-      let x = 1;
-      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
-      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-    })();
-    const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
-    const ecCodewords = (data, n) => {
-      let g = [1];
-      for (let i = 0; i < n; i++) {
-        const next = new Array(g.length + 1).fill(0);
-        for (let j = 0; j < g.length; j++) { next[j] ^= g[j]; next[j + 1] ^= mul(g[j], EXP[i]); }
-        g = next;
-      }
-      const res = data.concat(new Array(n).fill(0));
-      for (let i = 0; i < data.length; i++) {
-        const c = res[i];
-        if (!c) continue;
-        for (let j = 0; j < g.length; j++) res[i + j] ^= mul(g[j], c);
-      }
-      return res.slice(data.length);
-    };
-    // Model 2, level L, versions 6 and 7: the only two a card line reaches.
-    const V = {
-      6: { ecc: 18, blocks: 2, data: 68, align: [6, 34] },
-      7: { ecc: 20, blocks: 2, data: 78, align: [6, 22, 38] },
-    };
-    const capacityOf = (spec) => spec.blocks * spec.data;
-    const bchFormat = (data) => {
-      let v = data << 10;
-      for (let i = 14; i >= 10; i--) if ((v >> i) & 1) v ^= 0x537 << (i - 10);
-      return ((data << 10) | v) ^ 0x5412;
-    };
-    return (text) => {
-      const bytes = Array.from(new TextEncoder().encode(text));
-      let version = 0;
-      for (const key of [6, 7]) {
-        if (Math.ceil((12 + bytes.length * 8) / 8) <= capacityOf(V[key])) { version = key; break; }
-      }
-      if (!version) throw new Error("too long for a card");
-      const spec = V[version];
-      const capacity = capacityOf(spec);
-
-      const bits = [];
-      const push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
-      push(4, 4); push(bytes.length, 8); bytes.forEach((b) => push(b, 8));
-      while (bits.length % 8) bits.push(0);
-      const data = [];
-      for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
-      for (let k = 0; data.length < capacity; k++) data.push(k % 2 ? 0x11 : 0xec);
-
-      const blocks = [];
-      for (let b = 0; b < spec.blocks; b++) blocks.push(data.slice(b * spec.data, (b + 1) * spec.data));
-      const eccs = blocks.map((block) => ecCodewords(block, spec.ecc));
-      const all = [];
-      for (let i = 0; i < spec.data; i++) for (const block of blocks) all.push(block[i]);
-      for (let i = 0; i < spec.ecc; i++) for (const ecc of eccs) all.push(ecc[i]);
-
-      const SIZE = version * 4 + 17;
-      const m = Array.from({ length: SIZE }, () => new Array(SIZE).fill(null));
-      const set = (r, c, v) => { if (r >= 0 && r < SIZE && c >= 0 && c < SIZE) m[r][c] = v; };
-      const finder = (row, col) => {
-        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
-          const on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
-          set(row + r, col + c, on);
-        }
+          ${trail}
+          <p>The rule set and the cost model are written into this page for the sample. The product seals, compares, locates, prints and hands you the card; the derivation and the selection run here so the whole chain is visible, not because they run on your folder.</p>
+          ${again}`;
       };
-      finder(0, 0); finder(0, SIZE - 7); finder(SIZE - 7, 0);
-      for (let i = 8; i < SIZE - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
-      const corners = spec.align;
-      for (const r of corners) for (const c of corners) {
-        if ((r === 6 && c === 6) || (r === 6 && c === corners[corners.length - 1]) || (r === corners[corners.length - 1] && c === 6)) continue;
-        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) set(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-      }
-      if (version === 7) {
-        let v = version << 12;
-        for (let i = 17; i >= 12; i--) if ((v >> i) & 1) v ^= 0x1f25 << (i - 12);
-        const info = (version << 12) | v;
-        for (let i = 0; i < 18; i++) {
-          const on = ((info >> i) & 1) === 1;
-          set(Math.floor(i / 3), (i % 3) + SIZE - 11, on);
-          set((i % 3) + SIZE - 11, Math.floor(i / 3), on);
-        }
-      }
-      const fmt = bchFormat((1 << 3) | 0);
-      const fb = (i) => ((fmt >> i) & 1) === 1;
-      for (let i = 0; i < 15; i++) {
-        if (i < 6) set(i, 8, fb(i)); else if (i < 8) set(i + 1, 8, fb(i)); else set(SIZE - 15 + i, 8, fb(i));
-        if (i < 8) set(8, SIZE - 1 - i, fb(i)); else if (i === 8) set(8, 7, fb(i)); else set(8, 14 - i, fb(i));
-      }
-      set(SIZE - 8, 8, true);
-      const masked = (r, c) => (r + c) % 2 === 0;
-      let bit = 0, inc = -1, row = SIZE - 1;
-      for (let col = SIZE - 1; col > 0; col -= 2) {
-        if (col === 6) col--;
-        for (;;) {
-          for (let k = 0; k < 2; k++) {
-            const c = col - k;
-            if (m[row][c] !== null) continue;
-            const dark = bit < all.length * 8 ? ((all[bit >> 3] >> (7 - (bit & 7))) & 1) === 1 : false;
-            m[row][c] = dark !== masked(row, c);
-            bit++;
+
+      const closeWalk = () => {
+        $("walk").classList.remove("on");
+        for (const el of $("choices").querySelectorAll(".choice")) el.setAttribute("aria-pressed", "false");
+        state.key = null;
+        $("choices").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      const wire = () => {
+        for (const el of $("step").querySelectorAll("[data-go]"))
+          el.addEventListener("click", () => {
+            if (el.dataset.pick) state.picked = el.dataset.pick;
+            state.trail.push(el.querySelector("b") ? el.querySelector("b").textContent : el.textContent.trim());
+            go(el.dataset.go);
+          });
+        for (const el of $("step").querySelectorAll("[data-close]"))
+          el.addEventListener("click", closeWalk);
+        if (state.step === 4 && !state.ending) wireFind();
+      };
+
+      // ---------- qr ----------
+      // qr:begin
+      const qrMatrix = (() => {
+        const EXP = new Array(512), LOG = new Array(256);
+        (() => {
+          let x = 1;
+          for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+          for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+        })();
+        const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+        const ecCodewords = (data, n) => {
+          let g = [1];
+          for (let i = 0; i < n; i++) {
+            const next = new Array(g.length + 1).fill(0);
+            for (let j = 0; j < g.length; j++) { next[j] ^= g[j]; next[j + 1] ^= mul(g[j], EXP[i]); }
+            g = next;
           }
-          row += inc;
-          if (row < 0 || row >= SIZE) { row -= inc; inc = -inc; break; }
-        }
-      }
-      return m;
-    };
-  })();
-  // qr:end
+          const res = data.concat(new Array(n).fill(0));
+          for (let i = 0; i < data.length; i++) {
+            const c = res[i];
+            if (!c) continue;
+            for (let j = 0; j < g.length; j++) res[i + j] ^= mul(g[j], c);
+          }
+          return res.slice(data.length);
+        };
+        // Model 2, level L, versions 6 and 7: the only two a card line reaches.
+        const V = {
+          6: { ecc: 18, blocks: 2, data: 68, align: [6, 34] },
+          7: { ecc: 20, blocks: 2, data: 78, align: [6, 22, 38] },
+        };
+        const capacityOf = (spec) => spec.blocks * spec.data;
+        const bchFormat = (data) => {
+          let v = data << 10;
+          for (let i = 14; i >= 10; i--) if ((v >> i) & 1) v ^= 0x537 << (i - 10);
+          return ((data << 10) | v) ^ 0x5412;
+        };
+        return (text) => {
+          const bytes = Array.from(new TextEncoder().encode(text));
+          let version = 0;
+          for (const key of [6, 7]) {
+            if (Math.ceil((12 + bytes.length * 8) / 8) <= capacityOf(V[key])) { version = key; break; }
+          }
+          if (!version) throw new Error("too long for a card");
+          const spec = V[version];
+          const capacity = capacityOf(spec);
 
-  const qrSvg = (text) => {
-    const m = qrMatrix(text);
-    let d = "";
-    for (let r = 0; r < m.length; r++) for (let c = 0; c < m.length; c++) if (m[r][c]) d += `M${c} ${r}h1v1h-1z`;
-    return `<svg viewBox="-2 -2 ${m.length + 4} ${m.length + 4}" role="img" aria-label="The card line, as a code">` +
-      `<rect x="-2" y="-2" width="${m.length + 4}" height="${m.length + 4}" fill="#fff"/>` +
-      `<path d="${d}" fill="#0b0b0b" shape-rendering="crispEdges"/></svg>`;
-  };
+          const bits = [];
+          const push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+          push(4, 4); push(bytes.length, 8); bytes.forEach((b) => push(b, 8));
+          while (bits.length % 8) bits.push(0);
+          const data = [];
+          for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+          for (let k = 0; data.length < capacity; k++) data.push(k % 2 ? 0x11 : 0xec);
 
-  window.addEventListener("afterprint", () => document.body.classList.remove("cardprint"));
+          const blocks = [];
+          for (let b = 0; b < spec.blocks; b++) blocks.push(data.slice(b * spec.data, (b + 1) * spec.data));
+          const eccs = blocks.map((block) => ecCodewords(block, spec.ecc));
+          const all = [];
+          for (let i = 0; i < spec.data; i++) for (const block of blocks) all.push(block[i]);
+          for (let i = 0; i < spec.ecc; i++) for (const ecc of eccs) all.push(ecc[i]);
 
-  // ---------- start ----------
-  buildChoices();
-  $("restart").addEventListener("click", closeWalk);
-})();
-</script>
+          const SIZE = version * 4 + 17;
+          const m = Array.from({ length: SIZE }, () => new Array(SIZE).fill(null));
+          const set = (r, c, v) => { if (r >= 0 && r < SIZE && c >= 0 && c < SIZE) m[r][c] = v; };
+          const finder = (row, col) => {
+            for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+              const on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+              set(row + r, col + c, on);
+            }
+          };
+          finder(0, 0); finder(0, SIZE - 7); finder(SIZE - 7, 0);
+          for (let i = 8; i < SIZE - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+          const corners = spec.align;
+          for (const r of corners) for (const c of corners) {
+            if ((r === 6 && c === 6) || (r === 6 && c === corners[corners.length - 1]) || (r === corners[corners.length - 1] && c === 6)) continue;
+            for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) set(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+          if (version === 7) {
+            let v = version << 12;
+            for (let i = 17; i >= 12; i--) if ((v >> i) & 1) v ^= 0x1f25 << (i - 12);
+            const info = (version << 12) | v;
+            for (let i = 0; i < 18; i++) {
+              const on = ((info >> i) & 1) === 1;
+              set(Math.floor(i / 3), (i % 3) + SIZE - 11, on);
+              set((i % 3) + SIZE - 11, Math.floor(i / 3), on);
+            }
+          }
+          const fmt = bchFormat((1 << 3) | 0);
+          const fb = (i) => ((fmt >> i) & 1) === 1;
+          for (let i = 0; i < 15; i++) {
+            if (i < 6) set(i, 8, fb(i)); else if (i < 8) set(i + 1, 8, fb(i)); else set(SIZE - 15 + i, 8, fb(i));
+            if (i < 8) set(8, SIZE - 1 - i, fb(i)); else if (i === 8) set(8, 7, fb(i)); else set(8, 14 - i, fb(i));
+          }
+          set(SIZE - 8, 8, true);
+          const masked = (r, c) => (r + c) % 2 === 0;
+          let bit = 0, inc = -1, row = SIZE - 1;
+          for (let col = SIZE - 1; col > 0; col -= 2) {
+            if (col === 6) col--;
+            for (;;) {
+              for (let k = 0; k < 2; k++) {
+                const c = col - k;
+                if (m[row][c] !== null) continue;
+                const dark = bit < all.length * 8 ? ((all[bit >> 3] >> (7 - (bit & 7))) & 1) === 1 : false;
+                m[row][c] = dark !== masked(row, c);
+                bit++;
+              }
+              row += inc;
+              if (row < 0 || row >= SIZE) { row -= inc; inc = -inc; break; }
+            }
+          }
+          return m;
+        };
+      })();
+      // qr:end
+
+      const qrSvg = (text) => {
+        const m = qrMatrix(text);
+        let d = "";
+        for (let r = 0; r < m.length; r++) for (let c = 0; c < m.length; c++) if (m[r][c]) d += `M${c} ${r}h1v1h-1z`;
+        return `<svg viewBox="-2 -2 ${m.length + 4} ${m.length + 4}" role="img" aria-label="The card line, as a code">` +
+          `<rect x="-2" y="-2" width="${m.length + 4}" height="${m.length + 4}" fill="#fff"/>` +
+          `<path d="${d}" fill="#0b0b0b" shape-rendering="crispEdges"/></svg>`;
+      };
+
+      window.addEventListener("afterprint", () => document.body.classList.remove("cardprint"));
+
+      // ---------- start ----------
+      buildChoices();
+      $("restart").addEventListener("click", closeWalk);
+    })();
+  </script>
 
 </body>
 </html>
